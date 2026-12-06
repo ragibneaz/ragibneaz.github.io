@@ -1,0 +1,18 @@
+{
+  "page": {
+    "title": "Notes &\n*writing*",
+    "intro": "Thoughts on machine learning, research, student life and everything in between."
+  },
+  "posts": [
+    {
+      "slug": "hello-world",
+      "title": "Hello, world — my first post",
+      "date": "2026-12-07",
+      "summary": "A short example post. Edit it in the admin panel, or delete it and write your own.",
+      "tags": ["Example"],
+      "cover": "",
+      "draft": true,
+      "body": "This is an **example post**. It is a draft, so visitors can't see it yet. Use it to see how formatting works, then edit or delete it.\n\n## Writing a post\n\nWrite normally. Leave an empty line between paragraphs. You can make text **bold** or *italic*, add a [link](https://ragibneaz.github.io), or show `code`.\n\n- Lists start with a dash\n- like this\n\n> Quotes start with an angle bracket.\n\n```python\nprint(\"Code blocks start and end with three backticks\")\n```\n\nআপনি বাংলাতেও লিখতে পারেন — বাংলা লেখা সুন্দরভাবে দেখাবে।\n\n---\n\nWhen you're ready, untick **Hide this post (draft)** and click **Save & publish**."
+    }
+  ]
+}

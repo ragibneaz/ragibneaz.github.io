@@ -13,8 +13,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
 
   <script>
     // Flags for progressive enhancement. If animations fail to start, the page falls back to static.
@@ -50,6 +50,7 @@
         <li><a href="#work">Research</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#journey">Journey</a></li>
+        <li class="nav__blog"><a href="blog.html">Blog</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
     </nav>
@@ -154,11 +155,23 @@
       </div>
     </section>
 
-    <!-- 06 FAQ -->
+    <!-- 06 WRITING (latest posts from blog.json; hidden when there are none) -->
+    <section class="section writing" id="writing" hidden>
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">06</span><span class="mono">Writing</span></div>
+        <div class="writing__head">
+          <h2 class="display display--md" data-blog-title></h2>
+          <a class="btn btn--ghost" href="blog.html">All posts <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="writing__grid" data-blog-latest></div>
+      </div>
+    </section>
+
+    <!-- 07 FAQ -->
     <section class="section faq" id="faq">
       <div class="wrap faq__grid">
         <div>
-          <div class="sec-head"><span class="sec-num">06</span><span class="mono">FAQ</span></div>
+          <div class="sec-head"><span class="sec-num">07</span><span class="mono">FAQ</span></div>
           <h2 class="display display--md" data-text="faq.title"></h2>
           <p class="muted faq__note">Don’t see yours? <a href="#contact" class="link">Just ask.</a></p>
         </div>
@@ -166,10 +179,10 @@
       </div>
     </section>
 
-    <!-- 07 CONTACT -->
+    <!-- 08 CONTACT -->
     <section class="section contact" id="contact">
       <div class="wrap">
-        <div class="sec-head"><span class="sec-num">07</span><span class="mono">Contact</span></div>
+        <div class="sec-head"><span class="sec-num">08</span><span class="mono">Contact</span></div>
         <h2 class="contact__title" data-lines="contact.title"></h2>
 
         <div class="contact__row">
@@ -199,6 +212,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="main.js?v=4"></script>
+  <script src="markdown.js?v=1"></script>
+  <script src="main.js?v=5"></script>
 </body>
 </html>

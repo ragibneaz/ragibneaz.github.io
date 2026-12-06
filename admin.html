@@ -8,14 +8,15 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="markdown.js?v=1"></script>
   <style>
     :root {
       --bg: #0A0A0B; --bg-2: #141416; --bg-3: #1C1C1F; --bg-4: #242428;
       --text: #EDEBE6; --muted: #8C8C92; --line: rgba(237,235,230,.10); --line-strong: rgba(237,235,230,.22);
       --accent: #FFB224; --accent-ink: #0A0A0B; --danger: #FF6B5E; --ok: #3DDC84;
       --display: "Anton", Impact, sans-serif;
-      --body: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --body: "Inter Tight", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", sans-serif;
       --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -125,6 +126,48 @@
     .photo__actions { display: grid; gap: 12px; align-content: start; }
     .photo__actions .row { display: flex; gap: 8px; flex-wrap: wrap; }
 
+    /* Blog */
+    .posts { display: grid; gap: 8px; }
+    .post-item { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; width: 100%; text-align: left; padding: 14px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-2); cursor: pointer; }
+    .post-item:hover { border-color: var(--line-strong); }
+    .post-item strong { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .post-item .mono { grid-column: 1; }
+    .pill { grid-row: 1 / span 2; grid-column: 2; padding: 4px 10px; border-radius: 999px; font-family: var(--mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; border: 1px solid var(--line-strong); color: var(--muted); }
+    .pill.live { color: var(--ok); border-color: rgba(61,220,132,.45); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .row.between { justify-content: space-between; }
+    .grid2 { display: grid; grid-template-columns: 1fr 180px; gap: 16px; }
+    .cover { display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: start; }
+    .cover__img { aspect-ratio: 16 / 10; border-radius: 6px; border: 1px solid var(--line); background: var(--bg-2); overflow: hidden; display: grid; place-items: center; text-align: center; padding: 0; }
+    .cover__img img { width: 100%; height: 100%; object-fit: cover; }
+    .draft-toggle { padding: 12px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-2); }
+    .writer { border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; background: var(--bg); }
+    .writer__bar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 6px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
+    .writer__bar .sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+    .tool { min-width: 32px; height: 30px; padding: 0 8px; border-radius: 6px; border: 1px solid transparent; background: transparent; color: var(--muted); cursor: pointer; font-size: 13px; }
+    .tool:hover { color: var(--text); background: var(--bg-3); }
+    .tool.is-on { color: var(--accent-ink); background: var(--accent); }
+    .writer__tabs { margin-left: auto; display: flex; gap: 2px; }
+    .writer textarea { border: 0; border-radius: 0; min-height: 420px; font-size: 15.5px; line-height: 1.65; padding: 16px 18px; }
+    .writer__preview { padding: 20px 22px; min-height: 420px; }
+    .prose { font-size: 16px; line-height: 1.75; color: #D9D7D2; max-width: 68ch; }
+    .prose > * + * { margin-top: 1.1em; }
+    .prose > :first-child { margin-top: 0; }
+    .prose h2, .prose h3, .prose h4 { color: var(--text); line-height: 1.2; margin: 1.6em 0 0; }
+    .prose h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 1.9rem; }
+    .prose a { color: var(--text); border-bottom: 1px solid var(--accent); text-decoration: none; }
+    .prose em { font-style: italic; }
+    .prose blockquote { margin-left: 0; padding-left: 20px; border-left: 2px solid var(--accent); color: var(--text); }
+    .prose code { font-family: var(--mono); font-size: .86em; padding: .1em .35em; border-radius: 4px; background: var(--bg-3); }
+    .prose pre { overflow-x: auto; padding: 14px 16px; border-radius: 6px; background: var(--bg-2); border: 1px solid var(--line); }
+    .prose pre code { background: none; padding: 0; }
+    .prose img { max-width: 100%; border-radius: 6px; }
+    .prose figure { margin: 1.5em 0; }
+    .prose figcaption { margin-top: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: center; }
+    .prose hr { border: 0; height: 1px; background: var(--line-strong); }
+    .md-help { font-size: 13px; color: var(--muted); }
+    .md-help code { font-family: var(--mono); font-size: 12px; color: var(--text); background: var(--bg-3); padding: 1px 5px; border-radius: 4px; }
+
     .toast {
       position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); z-index: 50;
       padding: 12px 18px; border-radius: 8px; background: var(--bg-4); border: 1px solid var(--line-strong);
@@ -142,6 +185,8 @@
       .side__foot { display: none; }
       .top { position: static; }
       .photo { grid-template-columns: 1fr; }
+      .grid2, .cover { grid-template-columns: 1fr; }
+      .cover__img { max-width: 260px; }
       .photo__frame { max-width: 240px; }
     }
   </style>
@@ -224,6 +269,10 @@
     const TOKEN_KEY = 'pf-admin-token';
     const REPO_KEY = 'pf-admin-repo';
     const PREVIEW_KEY = 'pf-admin-preview';
+    const BLOG_PATH = 'blog.json';
+    const BLOG_PREVIEW_KEY = 'pf-admin-blog-preview';
+    const BLOG_IMG_DIR = 'assets/blog';
+    const EMPTY_BLOG = { page: { title: 'Notes &\n*writing*', intro: 'Thoughts on machine learning, research, student life and everything in between.' }, posts: [] };
     const isLocalHost = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) || location.hostname.endsWith('.localhost');
 
     const store = {
@@ -239,7 +288,11 @@
     let mode = null;        // 'github' | 'local'
     let data = null;        // the content being edited
     let sha = null;         // GitHub version of content.json
-    let dirty = false;
+    let blog = null;        // blog.json being edited
+    let blogSha = null;     // GitHub version of blog.json (null = file doesn't exist yet)
+    let dirtyContent = false;
+    let dirtyBlog = false;
+    const isDirty = () => dirtyContent || dirtyBlog;
 
     /* ---------------- Helpers ---------------- */
     const $ = (id) => document.getElementById(id);
@@ -416,15 +469,16 @@
           ], { itemLabel: (it) => it.title, addLabel: 'group' }),
         ])],
       },
+      { id: 'blog', title: 'Blog', intro: 'Write posts for your blog page. The three newest published posts also appear on your home page.', special: 'blog' },
       {
-        id: 'faq', title: 'FAQ', intro: 'Section 06 — common questions.',
+        id: 'faq', title: 'FAQ', intro: 'Section 07 — common questions.',
         fields: [group('faq', null, [
           area('title', 'Section title', ACCENT, 2),
           array('items', 'Questions', [text('q', 'Question'), area('a', 'Answer', null, 3)], { itemLabel: (it) => it.q, addLabel: 'question' }),
         ])],
       },
       {
-        id: 'contact', title: 'Contact', intro: 'Section 07 — how people reach you.',
+        id: 'contact', title: 'Contact', intro: 'Section 08 — how people reach you.',
         fields: [group('contact', null, [
           area('title', 'Big title', 'One line per row. Wrap words in *stars* to make them amber.', 3),
           area('text', 'Text'),
@@ -440,7 +494,7 @@
 
     /* ---------------- Form builder ---------------- */
     function changed() {
-      dirty = true;
+      if (current === 'blog') dirtyBlog = true; else dirtyContent = true;
       $('saveState').textContent = 'Unsaved changes';
       $('saveState').classList.add('is-dirty');
       $('saveBtn').disabled = false;
@@ -664,10 +718,234 @@
       showCurrent();
     }
 
+    /* ---------------- Blog ---------------- */
+    let editingPost = null;          // the post object open in the editor, or null for the list
+    const slugTouched = new WeakSet(); // posts whose web address was typed by hand
+    window.mdImageOverrides = {};    // just-uploaded images, shown in previews before GitHub serves them
+    const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+    const slugify = (s) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
+      .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70);
+    const uniqueSlug = (base, post) => {
+      let slug = base || `post-${(post.date || today()).replace(/-/g, '')}`;
+      const taken = (x) => blog.posts.some((p) => p !== post && p.slug === x);
+      for (let n = 2; taken(slug); n++) slug = `${base || 'post'}-${n}`;
+      return slug;
+    };
+    const liveBase = () => (mode === 'local' ? './' : `https://${repo.repo.endsWith('.github.io') ? repo.repo : `${repo.owner}.github.io/${repo.repo}`}/`);
+    const fmtDate = (d) => {
+      const t = new Date(`${d}T00:00:00`);
+      return Number.isNaN(t.getTime()) ? (d || 'No date') : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    };
+
+    async function uploadImage(file, name) {
+      if (mode !== 'github') throw new Error('Pictures can be uploaded only when you are signed in on the live admin page.');
+      const dataUrl = await resizeImage(file, 1800);
+      const path = `${BLOG_IMG_DIR}/${slugify(name) || 'image'}-${Date.now().toString(36)}.jpg`;
+      await gh(contentsUrl(path), { method: 'PUT', body: JSON.stringify({
+        message: `Add blog picture ${path} (admin panel)`, content: dataUrl.split(',')[1], branch: repo.branch,
+      }) });
+      window.mdImageOverrides[path] = dataUrl;
+      return path;
+    }
+    const pickFile = () => new Promise((resolve) => {
+      const input = h('input', { type: 'file', accept: 'image/*', onchange: () => resolve(input.files[0] || null) });
+      input.click();
+    });
+
+    function renderBlog(panel) {
+      if (editingPost && !blog.posts.includes(editingPost)) editingPost = null;
+      if (editingPost) return renderPostEditor(panel, editingPost);
+
+      const settings = h('fieldset', { class: 'group' }, h('legend', null, 'Blog page'));
+      renderFields(settings, blog, [group('page', null, [
+        area('title', 'Title', `${ACCENT} Also used as the heading of the Writing section on your home page.`, 2),
+        area('intro', 'Intro', null, 2),
+      ])]);
+
+      const sorted = [...blog.posts].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      const list = h('div', { class: 'posts' }, sorted.length
+        ? sorted.map((p) => h('button', { type: 'button', class: 'post-item', onclick: () => { editingPost = p; openSection('blog'); } },
+          h('strong', null, p.title || 'Untitled post'),
+          h('span', { class: 'mono' }, `${fmtDate(p.date)} · ${window.Markdown.readingTime(p.body)} min read${(p.tags || []).length ? ` · ${p.tags.join(', ')}` : ''}`),
+          h('span', { class: `pill ${p.draft ? '' : 'live'}` }, p.draft ? 'Draft' : 'Published')))
+        : h('p', { class: 'muted' }, 'No posts yet. Click “New post” to write your first one.'));
+
+      const newBtn = h('button', { type: 'button', class: 'btn accent', onclick: () => {
+        const post = { slug: '', title: '', date: today(), summary: '', tags: [], cover: '', draft: true, body: '' };
+        blog.posts.unshift(post);
+        editingPost = post;
+        changed();
+        openSection('blog');
+        $('panel').querySelector('input')?.focus();
+      } }, '+ New post');
+
+      panel.append(h('div', { class: 'stack' },
+        h('div', { class: 'row between' },
+          h('span', { class: 'field__label' }, `Posts (${blog.posts.length})`),
+          h('div', { class: 'row' },
+            h('a', { class: 'btn', href: `${liveBase()}blog.html`, target: '_blank', rel: 'noopener' }, 'Open blog ↗'),
+            newBtn)),
+        list,
+        settings));
+    }
+
+    function renderPostEditor(panel, post) {
+      const back = h('button', { type: 'button', class: 'btn', onclick: () => { editingPost = null; openSection('blog'); } }, '← All posts');
+
+      // Title + web address
+      const slugInput = h('input', { type: 'text', value: post.slug, spellcheck: 'false', oninput: (e) => {
+        slugTouched.add(post);
+        post.slug = slugify(e.target.value.replace(/\s+/g, '-')) || '';
+        changed();
+        addr.textContent = `Address: ${liveBase()}post.html?p=${post.slug || '…'}`;
+      }, onchange: (e) => { e.target.value = post.slug; } });
+      const addr = h('span', { class: 'field__hint' }, `Address: ${liveBase()}post.html?p=${post.slug || '…'}`);
+      const titleInput = h('input', { type: 'text', value: post.title, placeholder: 'A clear, interesting title', oninput: (e) => {
+        post.title = e.target.value;
+        if (!slugTouched.has(post) && !post._published) {
+          post.slug = uniqueSlug(slugify(post.title), post);
+          slugInput.value = post.slug;
+          addr.textContent = `Address: ${liveBase()}post.html?p=${post.slug}`;
+        }
+        changed();
+      } });
+
+      // Cover picture
+      const coverBox = h('div', { class: 'cover__img' });
+      const coverUrl = h('input', { type: 'text', value: post.cover || '', placeholder: 'assets/blog/… or https://…', oninput: (e) => { post.cover = e.target.value.trim(); changed(); drawCover(); } });
+      const drawCover = () => {
+        const src = post.cover && (window.mdImageOverrides[post.cover] || (mode === 'github' && !/^https?:/i.test(post.cover)
+          ? `https://raw.githubusercontent.com/${repo.owner}/${repo.repo}/${repo.branch}/${post.cover}` : post.cover));
+        coverBox.replaceChildren(src ? h('img', { src, alt: 'Cover picture' }) : h('span', { class: 'mono' }, 'No cover — a colored pattern is used'));
+      };
+      drawCover();
+      const coverUpload = h('button', { type: 'button', class: 'btn', disabled: mode !== 'github', onclick: async () => {
+        const file = await pickFile();
+        if (!file) return;
+        coverUpload.disabled = true; coverUpload.textContent = 'Uploading…';
+        try {
+          post.cover = await uploadImage(file, `${post.slug || 'post'}-cover`);
+          coverUrl.value = post.cover; changed(); drawCover();
+          toast('Picture uploaded. Click “Save & publish” to use it in the post.');
+        } catch (err) { toast(err.status ? explain(err, 'save') : err.message, 'bad', 8000); }
+        coverUpload.disabled = false; coverUpload.textContent = 'Upload picture';
+      } }, 'Upload picture');
+      const coverRemove = h('button', { type: 'button', class: 'btn', onclick: () => { post.cover = ''; coverUrl.value = ''; changed(); drawCover(); } }, 'Remove');
+
+      // Writer: toolbar + text + preview
+      const ta = h('textarea', { value: post.body || '', placeholder: 'Start writing…', spellcheck: 'true', oninput: (e) => { post.body = e.target.value; changed(); } });
+      const previewBox = h('div', { class: 'writer__preview prose', hidden: true });
+      const wrap = (before, after = before, placeholder = 'text') => {
+        const { selectionStart: a, selectionEnd: b, value } = ta;
+        const sel = value.slice(a, b) || placeholder;
+        ta.setRangeText(`${before}${sel}${after}`, a, b, 'end');
+        ta.setSelectionRange(a + before.length, a + before.length + sel.length);
+        ta.focus(); ta.dispatchEvent(new Event('input'));
+      };
+      const linePrefix = (prefix) => {
+        const { selectionStart: a, selectionEnd: b, value } = ta;
+        const start = value.lastIndexOf('\n', a - 1) + 1;
+        const block = value.slice(start, b).split('\n').map((l, i) => (typeof prefix === 'function' ? prefix(i) : prefix) + l).join('\n');
+        ta.setRangeText(block, start, b, 'end');
+        ta.focus(); ta.dispatchEvent(new Event('input'));
+      };
+      const insert = (str) => {
+        const a = ta.selectionStart;
+        const needsGap = a > 0 && ta.value[a - 1] !== '\n';
+        ta.setRangeText(`${needsGap ? '\n\n' : ''}${str}\n`, a, ta.selectionEnd, 'end');
+        ta.focus(); ta.dispatchEvent(new Event('input'));
+      };
+      const tool = (label, title, fn) => h('button', { type: 'button', class: 'tool', title, 'aria-label': title, onclick: fn }, label);
+      const imgBtn = tool('🖼 Picture', 'Insert a picture', async () => {
+        if (mode !== 'github') { toast('Pictures can be uploaded only when you are signed in on the live admin page.', 'bad'); return; }
+        const file = await pickFile();
+        if (!file) return;
+        imgBtn.disabled = true; imgBtn.textContent = 'Uploading…';
+        try {
+          const path = await uploadImage(file, post.slug || 'post');
+          const caption = (window.prompt('Caption for this picture (optional):', '') || '').replace(/"/g, '’');
+          insert(`![${caption}](${path}${caption ? ` "${caption}"` : ''})`);
+        } catch (err) { toast(err.status ? explain(err, 'save') : err.message, 'bad', 8000); }
+        imgBtn.disabled = false; imgBtn.textContent = '🖼 Picture';
+      });
+      const writeTab = h('button', { type: 'button', class: 'tool is-on', onclick: () => showTab(false) }, 'Write');
+      const previewTab = h('button', { type: 'button', class: 'tool', onclick: () => showTab(true) }, 'Preview');
+      const showTab = (pv) => {
+        if (pv) previewBox.innerHTML = window.Markdown.render(post.body) || '<p class="muted">Nothing to preview yet.</p>';
+        previewBox.hidden = !pv; ta.hidden = pv;
+        writeTab.classList.toggle('is-on', !pv); previewTab.classList.toggle('is-on', pv);
+      };
+      ta.addEventListener('keydown', (e) => {
+        if (!(e.metaKey || e.ctrlKey)) return;
+        const k = e.key.toLowerCase();
+        if (k === 'b') { e.preventDefault(); wrap('**'); }
+        if (k === 'i') { e.preventDefault(); wrap('*'); }
+        if (k === 'k') { e.preventDefault(); const url = window.prompt('Link address (https://…):', 'https://'); if (url) wrap('[', `](${url})`, 'link text'); }
+      });
+
+      const writer = h('div', { class: 'writer' },
+        h('div', { class: 'writer__bar' },
+          tool('B', 'Bold (Cmd/Ctrl+B)', () => wrap('**')),
+          tool('I', 'Italic (Cmd/Ctrl+I)', () => wrap('*')),
+          tool('H', 'Heading', () => linePrefix('## ')),
+          h('span', { class: 'sep' }),
+          tool('🔗', 'Link (Cmd/Ctrl+K)', () => { const url = window.prompt('Link address (https://…):', 'https://'); if (url) wrap('[', `](${url})`, 'link text'); }),
+          tool('• List', 'Bullet list', () => linePrefix('- ')),
+          tool('1. List', 'Numbered list', () => linePrefix((i) => `${i + 1}. `)),
+          tool('❝', 'Quote', () => linePrefix('> ')),
+          tool('</>', 'Code', () => (ta.value.slice(ta.selectionStart, ta.selectionEnd).includes('\n') ? wrap('```\n', '\n```', 'code') : wrap('`', '`', 'code'))),
+          tool('—', 'Divider line', () => insert('---')),
+          imgBtn,
+          h('span', { class: 'writer__tabs' }, writeTab, previewTab)),
+        ta, previewBox);
+
+      const draftBox = h('input', { type: 'checkbox', checked: !!post.draft, onchange: (e) => { post.draft = e.target.checked; changed(); } });
+      const del = h('button', { type: 'button', class: 'btn danger', onclick: () => {
+        if (!window.confirm(`Delete “${post.title || 'Untitled post'}”? It disappears from the site after you click Save & publish.`)) return;
+        blog.posts.splice(blog.posts.indexOf(post), 1);
+        editingPost = null;
+        changed();
+        openSection('blog');
+      } }, 'Delete post');
+
+      panel.append(h('div', { class: 'stack' },
+        h('div', { class: 'row between' }, back,
+          post._published && !post.draft ? h('a', { class: 'btn', href: `${liveBase()}post.html?p=${encodeURIComponent(post.slug)}`, target: '_blank', rel: 'noopener' }, 'View live post ↗') : null),
+        h('label', { class: 'field' }, h('span', { class: 'field__label' }, 'Title'), titleInput),
+        h('div', { class: 'grid2' },
+          h('label', { class: 'field' }, h('span', { class: 'field__label' }, 'Web address'), slugInput, addr),
+          h('label', { class: 'field' }, h('span', { class: 'field__label' }, 'Date'),
+            h('input', { type: 'date', value: post.date || '', oninput: (e) => { post.date = e.target.value; changed(); } }))),
+        renderField(post, area('summary', 'Summary', 'One or two sentences. Shown in post lists and when the link is shared.', 2)),
+        renderField(post, tags('tags', 'Tags', 'Separate with commas, e.g. Machine learning, Research, Life. Visitors can filter posts by tag.')),
+        h('div', { class: 'field' }, h('span', { class: 'field__label' }, 'Cover picture (optional)'),
+          h('div', { class: 'cover' }, coverBox, h('div', { class: 'stack' }, coverUrl, h('div', { class: 'row' }, coverUpload, coverRemove),
+            mode !== 'github' ? h('span', { class: 'field__hint' }, 'Uploading works when you are signed in on the live admin page.') : null))),
+        h('div', { class: 'field' }, h('span', { class: 'field__label' }, 'Post'), writer,
+          h('p', { class: 'md-help' }, 'Leave an empty line between paragraphs. ',
+            h('code', null, '**bold**'), ' ', h('code', null, '*italic*'), ' ', h('code', null, '## Heading'), ' ',
+            h('code', null, '- list'), ' ', h('code', null, '> quote'), ' ', h('code', null, '[link](https://…)'), ' — or use the buttons above.')),
+        h('label', { class: 'check draft-toggle' }, draftBox, 'Hide this post (draft) — only you can see it, in Preview'),
+        h('div', { class: 'row between' }, del,
+          h('span', { class: 'field__hint' }, 'Click “Save & publish” at the top when you’re done.'))));
+    }
+
+    function checkBlog() {
+      for (const p of blog.posts) {
+        if (!String(p.title || '').trim()) return 'A post has no title. Give it a title or delete it.';
+        if (!p.slug) p.slug = uniqueSlug(slugify(p.title), p);
+        if (blog.posts.filter((q) => q.slug === p.slug).length > 1) return `Two posts use the web address “${p.slug}”. Change one of them.`;
+      }
+      return null;
+    }
+    const cleanBlog = () => JSON.stringify({ ...blog, posts: blog.posts.map(({ _published, ...p }) => p) }, null, 2) + '\n';
+    const markPublished = () => blog.posts.forEach((p) => { if (p.slug) p._published = true; });
+
     /* ---------------- Editor ---------------- */
     let current = null;
     function openSection(id) {
       const section = SECTIONS.find((s) => s.id === id) || SECTIONS[0];
+      if (section.id !== 'blog') editingPost = null;
       current = section.id;
       document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('is-active', b.dataset.id === section.id));
       const panel = $('panel');
@@ -676,6 +954,7 @@
         h('h2', null, section.title),
         h('p', { class: 'intro' }, section.intro || ''));
       if (section.special === 'photo') renderPhoto(panel);
+      else if (section.special === 'blog') renderBlog(panel);
       else {
         const box = h('div', { class: 'stack' });
         renderFields(box, data, section.fields);
@@ -697,42 +976,65 @@
           h('span', { class: 'mono' }, String(i + 1).padStart(2, '0')), s.title)),
         h('div', { class: 'side__foot' },
           h('p', { class: 'mode-badge' }, mode === 'local'
-            ? 'Local mode — “Save” downloads content.json instead of publishing.'
+            ? 'Local mode — “Save” downloads the changed files (content.json / blog.json) instead of publishing.'
             : `Signed in · ${repo.owner}/${repo.repo}`),
           h('button', { type: 'button', class: 'btn', onclick: downloadBackup }, 'Download backup')));
       openSection(location.hash.slice(1));
     }
 
-    function downloadBackup() {
-      const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
-      const a = h('a', { href: URL.createObjectURL(blob), download: 'content.json' });
+    function downloadFile(name, text) {
+      const blob = new Blob([text], { type: 'application/json' });
+      const a = h('a', { href: URL.createObjectURL(blob), download: name });
       document.body.append(a);
       a.click();
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     }
+    function downloadBackup() {
+      downloadFile('content.json', JSON.stringify(data, null, 2) + '\n');
+      setTimeout(() => downloadFile('blog.json', cleanBlog()), 400);
+    }
+    function markSaved(msg) {
+      $('saveState').textContent = msg;
+      $('saveState').classList.remove('is-dirty');
+      $('saveBtn').disabled = true;
+    }
 
     async function save() {
-      if (!dirty) return;
-      const json = JSON.stringify(data, null, 2) + '\n';
+      if (!isDirty()) return;
+      if (dirtyBlog) {
+        const problem = checkBlog();
+        if (problem) { toast(problem, 'bad', 8000); return; }
+      }
       if (mode === 'local') {
-        downloadBackup();
-        dirty = false;
-        $('saveState').textContent = 'Downloaded content.json';
-        $('saveState').classList.remove('is-dirty');
-        $('saveBtn').disabled = true;
-        toast('Local mode: downloaded content.json. Replace the file in your project folder with it.');
+        if (dirtyContent) downloadFile('content.json', JSON.stringify(data, null, 2) + '\n');
+        if (dirtyBlog) setTimeout(() => downloadFile('blog.json', cleanBlog()), 400);
+        const names = [dirtyContent && 'content.json', dirtyBlog && 'blog.json'].filter(Boolean).join(' and ');
+        dirtyContent = dirtyBlog = false;
+        markPublished();
+        markSaved(`Downloaded ${names}`);
+        toast(`Local mode: downloaded ${names}. Replace the file(s) in your project folder.`);
         return;
       }
       $('saveBtn').disabled = true;
       $('saveState').textContent = 'Saving…';
       try {
-        const res = await gh(contentsUrl(CONTENT_PATH), { method: 'PUT', body: JSON.stringify({
-          message: 'Update portfolio content (admin panel)', content: b64encode(json), sha, branch: repo.branch,
-        }) });
-        sha = res.content.sha;
-        dirty = false;
-        $('saveState').textContent = 'Saved · live in ~1 min';
-        $('saveState').classList.remove('is-dirty');
+        if (dirtyContent) {
+          const res = await gh(contentsUrl(CONTENT_PATH), { method: 'PUT', body: JSON.stringify({
+            message: 'Update portfolio content (admin panel)', content: b64encode(JSON.stringify(data, null, 2) + '\n'), sha, branch: repo.branch,
+          }) });
+          sha = res.content.sha;
+          dirtyContent = false;
+        }
+        if (dirtyBlog) {
+          const res = await gh(contentsUrl(BLOG_PATH), { method: 'PUT', body: JSON.stringify({
+            message: 'Update blog posts (admin panel)', content: b64encode(cleanBlog()), branch: repo.branch, ...(blogSha ? { sha: blogSha } : {}),
+          }) });
+          blogSha = res.content.sha;
+          dirtyBlog = false;
+          markPublished();
+          if (current === 'blog') openSection('blog');
+        }
+        markSaved('Saved · live in ~1 min');
         toast('Saved! Your site updates in about a minute.');
       } catch (err) {
         $('saveBtn').disabled = false;
@@ -744,7 +1046,10 @@
     function preview() {
       try {
         localStorage.setItem(PREVIEW_KEY, JSON.stringify(data));
-        window.open('./?preview=1', '_blank', 'noopener');
+        localStorage.setItem(BLOG_PREVIEW_KEY, JSON.stringify(blog));
+        let url = './?preview=1';
+        if (current === 'blog') url = editingPost && editingPost.slug ? `post.html?p=${encodeURIComponent(editingPost.slug)}&preview=1` : 'blog.html?preview=1';
+        window.open(url, '_blank', 'noopener');
       } catch {
         toast('Preview needs browser storage, which is blocked here.', 'bad');
       }
@@ -761,6 +1066,16 @@
         const file = await gh(`${contentsUrl(CONTENT_PATH)}?ref=${encodeURIComponent(repo.branch)}`);
         data = JSON.parse(b64decode(file.content));
         sha = file.sha;
+        try {
+          const bf = await gh(`${contentsUrl(BLOG_PATH)}?ref=${encodeURIComponent(repo.branch)}`);
+          blog = JSON.parse(b64decode(bf.content));
+          blogSha = bf.sha;
+        } catch (be) {
+          if (be.status !== 404) throw be;
+          blog = JSON.parse(JSON.stringify(EMPTY_BLOG));
+          blogSha = null;
+        }
+        normalizeBlog();
         mode = 'github';
         store.set(TOKEN_KEY, token, remember);
         openEditor();
@@ -776,10 +1091,20 @@
       }
     }
 
+    function normalizeBlog() {
+      if (!blog || typeof blog !== 'object') blog = JSON.parse(JSON.stringify(EMPTY_BLOG));
+      if (!blog.page || typeof blog.page !== 'object') blog.page = { ...EMPTY_BLOG.page };
+      if (!Array.isArray(blog.posts)) blog.posts = [];
+      markPublished();
+    }
+
     async function startLocal() {
       try {
         const res = await fetch(`${CONTENT_PATH}?t=${Date.now()}`, { cache: 'no-store' });
         data = await res.json();
+        try { blog = await (await fetch(`${BLOG_PATH}?t=${Date.now()}`, { cache: 'no-store' })).json(); }
+        catch { blog = JSON.parse(JSON.stringify(EMPTY_BLOG)); }
+        normalizeBlog();
         mode = 'local';
         openEditor();
       } catch {
@@ -788,10 +1113,10 @@
     }
 
     function signOut() {
-      if (dirty && !window.confirm('You have unsaved changes. Sign out anyway?')) return;
-      dirty = false;
+      if (isDirty() && !window.confirm('You have unsaved changes. Sign out anyway?')) return;
+      dirtyContent = dirtyBlog = false;
       store.del(TOKEN_KEY);
-      try { localStorage.removeItem(PREVIEW_KEY); } catch { /* ignore */ }
+      try { localStorage.removeItem(PREVIEW_KEY); localStorage.removeItem(BLOG_PREVIEW_KEY); } catch { /* ignore */ }
       location.hash = '';
       location.reload();
     }
@@ -824,7 +1149,7 @@
     window.addEventListener('keydown', (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's' && mode) { e.preventDefault(); save(); }
     });
-    window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+    window.addEventListener('beforeunload', (e) => { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });
 
     const saved = store.get(TOKEN_KEY);
     if (saved) {

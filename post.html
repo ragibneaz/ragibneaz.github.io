@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog — Ragib Neaz</title>
+  <meta name="description" content="Writing by MD Ragib Neaz Rafsan on machine learning, research and student life.">
+  <meta name="theme-color" content="#0A0A0B">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Blog — Ragib Neaz">
+  <meta property="og:description" content="Writing by MD Ragib Neaz Rafsan on machine learning, research and student life.">
+  <meta property="og:type" content="article">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="page-blog" data-page="post">
+  <!-- Posts come from blog.json. Write and edit them at /admin.html → Blog. -->
+  <header class="nav is-solid">
+    <a href="index.html" class="nav__logo" data-name>Ragib Neaz</a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="index.html#work">Research</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#journey">Journey</a></li>
+        <li class="nav__blog"><a href="blog.html" aria-current="page">Blog</a></li>
+      </ul>
+    </nav>
+    <a href="index.html#contact" class="btn btn--small">Let’s talk <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <div class="read-progress" aria-hidden="true"><span></span></div>
+  <main id="top">
+    <noscript><p class="wrap noscript">This post needs JavaScript to show.</p></noscript>
+    <div class="wrap post-wrap" data-blog-root></div>
+  </main>
+
+  <footer class="footer footer--slim">
+    <div class="wrap footer__bar mono">
+      <span>© <span data-year>2026</span> <span data-fullname>MD Ragib Neaz Rafsan</span></span>
+      <a href="index.html">Portfolio</a>
+      <a href="blog.html">All posts</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="markdown.js?v=1"></script>
+  <script src="blog.js?v=1"></script>
+</body>
+</html>

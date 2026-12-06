@@ -170,6 +170,48 @@
     try { return JSON.parse(localStorage.getItem('pf-admin-preview') || 'null'); } catch { return null; }
   };
 
+  /* ---------- Latest blog posts (blog.json) ---------- */
+  const renderWriting = (blog) => {
+    const section = document.getElementById('writing');
+    if (!section || !blog || !window.Markdown) return;
+    const preview = new URLSearchParams(location.search).has('preview');
+    const posts = (blog.posts || [])
+      .filter((p) => p && p.slug && p.title && (preview || !p.draft))
+      .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+      .slice(0, 3);
+    if (!posts.length) return;
+    const hueOf = (s) => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+    const date = (d) => {
+      const t = new Date(`${d}T00:00:00`);
+      return Number.isNaN(t.getTime()) ? esc(d || '') : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    };
+    section.querySelector('[data-blog-title]').innerHTML = fmt((blog.page && blog.page.title) || 'Writing');
+    section.querySelector('[data-blog-latest]').innerHTML = posts.map((p, i) => {
+      const cover = safeUrl(p.cover);
+      const art = cover
+        ? `<div class="post-card__cover"><img src="${esc(cover)}" alt="" loading="lazy"></div>`
+        : `<div class="post-card__cover post-card__cover--art" style="--h:${hueOf(p.slug)}" aria-hidden="true"><span>${esc(String(p.title).trim().slice(0, 1))}</span></div>`;
+      return `<a class="post-card" href="post.html?p=${encodeURIComponent(p.slug)}${preview ? '&preview=1' : ''}" data-reveal style="${delay(i, 0.08, 3)}">
+        ${art}
+        <div class="post-card__meta mono"><span>${date(p.date)}</span><span>${window.Markdown.readingTime(p.body)} min read</span>${p.draft ? '<span class="badge">Draft</span>' : ''}</div>
+        <h3 class="post-card__title${/[ঀ-৿]/.test(p.title) ? ' is-bn' : ''}">${esc(p.title)}</h3>
+        ${p.summary ? `<p>${esc(p.summary)}</p>` : ''}
+        <span class="post-card__more mono">Read post →</span>
+      </a>`;
+    }).join('');
+    section.hidden = false;
+  };
+  const loadBlog = async () => {
+    if (new URLSearchParams(location.search).has('preview')) {
+      try { const d = JSON.parse(localStorage.getItem('pf-admin-blog-preview') || 'null'); if (d) return d; } catch { /* ignore */ }
+    }
+    try {
+      const res = await fetch('blog.json', { cache: 'no-cache' });
+      return res.ok ? await res.json() : null;
+    } catch { return null; }
+  };
+  const blogPromise = loadBlog();
+
   try {
     let content = readPreview();
     if (content) {
@@ -181,6 +223,7 @@
       content = await res.json();
     }
     render(content);
+    try { renderWriting(await blogPromise); } catch (e) { console.error('Could not show blog posts', e); }
   } catch (err) {
     console.error('Could not load content.json', err);
     const main = document.querySelector('main');
