@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Portfolio Admin</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0A0B; --bg-2: #141416; --bg-3: #1C1C1F; --bg-4: #242428;
+      --text: #EDEBE6; --muted: #8C8C92; --line: rgba(237,235,230,.10); --line-strong: rgba(237,235,230,.22);
+      --accent: #FFB224; --accent-ink: #0A0A0B; --danger: #FF6B5E; --ok: #3DDC84;
+      --display: "Anton", Impact, sans-serif;
+      --body: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--body); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    [hidden] { display: none !important; }
+    a { color: var(--accent); }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .muted { color: var(--muted); }
+
+    /* Top bar */
+    .top {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding: 12px 20px; background: rgba(10,10,11,.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand strong { display: block; font-weight: 600; }
+    .logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-family: var(--display); font-size: 16px; }
+    .top__actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .save-state { margin-right: 6px; }
+    .save-state.is-dirty { color: var(--accent); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: transparent; color: var(--text); font-weight: 500; font-size: 14px; text-decoration: none; cursor: pointer;
+      transition: background .2s, border-color .2s, color .2s, opacity .2s;
+    }
+    .btn:hover { border-color: var(--text); }
+    .btn.accent { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+    .btn.accent:hover { background: var(--text); border-color: var(--text); }
+    .btn:disabled { opacity: .4; cursor: not-allowed; }
+    .btn.danger { color: var(--danger); border-color: rgba(255,107,94,.4); }
+
+    /* Sign in */
+    .signin { min-height: calc(100vh - 60px); display: grid; place-items: center; padding: 32px 16px; }
+    .signin__card { width: 100%; max-width: 480px; padding: 32px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; }
+    .signin h1 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 2.6rem; line-height: .95; margin: 8px 0 10px; }
+    .signin form { display: grid; gap: 14px; margin: 22px 0 14px; }
+    .check { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+    .check input { accent-color: var(--accent); width: 16px; height: 16px; }
+    .error { margin: 0; padding: 10px 12px; border-radius: 6px; background: rgba(255,107,94,.1); border: 1px solid rgba(255,107,94,.35); color: #FFB3AB; font-size: 14px; }
+    .help { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .help summary { cursor: pointer; font-weight: 500; }
+    .help ol { padding-left: 20px; color: var(--muted); }
+    .help li { margin: 6px 0; }
+    .help strong { color: var(--text); font-weight: 500; }
+    .help .grid3 { display: grid; grid-template-columns: 1fr 1fr 90px; gap: 8px; margin-top: 10px; }
+    .local-btn { width: 100%; margin-top: 4px; }
+
+    /* Fields */
+    .field { display: grid; gap: 6px; }
+    .field__label { font-weight: 500; font-size: 14px; }
+    .field__hint { color: var(--muted); font-size: 12.5px; }
+    input[type=text], input[type=password], input[type=number], input[type=url], textarea, select {
+      width: 100%; padding: 10px 12px; border-radius: 6px;
+      background: var(--bg); border: 1px solid var(--line-strong); color: var(--text);
+      transition: border-color .2s;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); outline: none; }
+    textarea { resize: vertical; min-height: 64px; line-height: 1.45; }
+
+    /* Editor layout */
+    .editor { display: grid; grid-template-columns: 230px 1fr; min-height: calc(100vh - 60px); }
+    .side { position: sticky; top: 59px; align-self: start; height: calc(100vh - 59px); overflow-y: auto; padding: 18px 12px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+    .side button.nav-item { text-align: left; padding: 9px 12px; border-radius: 6px; border: 0; background: transparent; color: var(--muted); cursor: pointer; display: flex; gap: 10px; align-items: baseline; }
+    .side button.nav-item:hover { background: var(--bg-2); color: var(--text); }
+    .side button.nav-item.is-active { background: var(--bg-3); color: var(--text); }
+    .side button.nav-item .mono { color: var(--accent); }
+    .side__foot { margin-top: auto; padding-top: 16px; display: grid; gap: 8px; }
+    .mode-badge { padding: 8px 10px; border-radius: 6px; border: 1px dashed var(--line-strong); font-size: 12.5px; color: var(--muted); }
+
+    .panel { padding: 32px clamp(16px, 4vw, 48px) 120px; max-width: 900px; width: 100%; }
+    .panel h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 2.4rem; line-height: 1; margin: 6px 0 8px; }
+    .panel > p.intro { color: var(--muted); margin: 0 0 28px; max-width: 60ch; }
+    .stack { display: grid; gap: 18px; }
+    fieldset.group { margin: 6px 0 0; padding: 18px; border: 1px solid var(--line); border-radius: 8px; display: grid; gap: 18px; background: rgba(255,255,255,.015); }
+    fieldset.group legend { padding: 0 6px; font-weight: 600; }
+
+    .array { display: grid; gap: 10px; }
+    .array__head { display: grid; gap: 4px; }
+    .array__list { display: grid; gap: 8px; }
+    .item { border: 1px solid var(--line); border-radius: 8px; background: var(--bg-2); }
+    .item[open] { border-color: var(--line-strong); }
+    .item > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 10px 12px; }
+    .item > summary::-webkit-details-marker { display: none; }
+    .item > summary::before { content: "▸"; color: var(--muted); transition: transform .2s; }
+    .item[open] > summary::before { transform: rotate(90deg); }
+    .item__num { color: var(--accent); }
+    .item__title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .item__actions { display: flex; gap: 4px; }
+    .item__body { padding: 4px 14px 16px; display: grid; gap: 16px; }
+    .mini { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); cursor: pointer; }
+    .mini:hover:not(:disabled) { color: var(--text); border-color: var(--line-strong); }
+    .mini:disabled { opacity: .3; cursor: default; }
+    .mini.danger:hover { color: var(--danger); border-color: var(--danger); }
+    .add { justify-self: start; border-style: dashed; }
+
+    /* Photo */
+    .photo { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: start; }
+    .photo__frame { position: relative; aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line); display: grid; place-items: center; }
+    .photo__frame img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+    .photo__empty { padding: 16px; text-align: center; }
+    .photo__actions { display: grid; gap: 12px; align-content: start; }
+    .photo__actions .row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); z-index: 50;
+      padding: 12px 18px; border-radius: 8px; background: var(--bg-4); border: 1px solid var(--line-strong);
+      box-shadow: 0 20px 40px -10px rgba(0,0,0,.6); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+      max-width: min(560px, calc(100vw - 32px));
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast.ok { border-color: rgba(61,220,132,.5); }
+    .toast.bad { border-color: rgba(255,107,94,.6); }
+
+    @media (max-width: 820px) {
+      .editor { grid-template-columns: 1fr; }
+      .side { position: sticky; top: 0; height: auto; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 8px; z-index: 10; background: var(--bg); }
+      .side button.nav-item { white-space: nowrap; }
+      .side__foot { display: none; }
+      .top { position: static; }
+      .photo { grid-template-columns: 1fr; }
+      .photo__frame { max-width: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">RN</span>
+      <div><strong>Portfolio Admin</strong><span class="mono" id="repoLabel"></span></div>
+    </div>
+    <div class="top__actions" id="topActions" hidden>
+      <span class="save-state mono" id="saveState">No changes</span>
+      <button class="btn" id="previewBtn" type="button">Preview</button>
+      <a class="btn" id="viewSiteBtn" href="./" target="_blank" rel="noopener">View site ↗</a>
+      <button class="btn accent" id="saveBtn" type="button" disabled>Save &amp; publish</button>
+      <button class="btn" id="signOutBtn" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sign in -->
+    <section class="signin" id="signin">
+      <div class="signin__card">
+        <p class="mono">Admin · sign in</p>
+        <h1>Edit your<br>portfolio</h1>
+        <p class="muted">Sign in with a GitHub access key. Your changes are saved straight to your GitHub repository and appear on the site about a minute later.</p>
+
+        <form id="signinForm" autocomplete="off">
+          <label class="field">
+            <span class="field__label">GitHub access key</span>
+            <input type="password" id="tokenInput" placeholder="github_pat_…" spellcheck="false" required>
+          </label>
+          <label class="check"><input type="checkbox" id="rememberInput"> Keep me signed in on this device</label>
+          <button class="btn accent" type="submit" id="signinBtn">Sign in</button>
+          <p class="error" id="signinError" role="alert" hidden></p>
+        </form>
+
+        <button class="btn local-btn" id="localBtn" type="button" hidden>Try it locally — nothing is published</button>
+
+        <details class="help">
+          <summary>How do I get an access key? (one time, ~2 minutes)</summary>
+          <ol>
+            <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a> (sign in if asked).</li>
+            <li><strong>Token name:</strong> Portfolio admin. <strong>Expiration:</strong> pick 1 year or a custom date.</li>
+            <li><strong>Repository access:</strong> “Only select repositories” → choose <strong id="repoNameHelp">your site repository</strong>.</li>
+            <li><strong>Permissions → Repository permissions → Contents:</strong> set to <strong>Read and write</strong>. Leave everything else as is.</li>
+            <li>Click <strong>Generate token</strong>, copy it, and paste it above. GitHub only shows it once — keep it somewhere safe, like a password manager.</li>
+          </ol>
+          <p class="muted">This key can only change files in that one repository. If it ever leaks, delete it on the same GitHub page and make a new one.</p>
+        </details>
+
+        <details class="help">
+          <summary>Repository settings</summary>
+          <div class="grid3">
+            <label class="field"><span class="field__hint">Owner</span><input type="text" id="ownerInput" spellcheck="false"></label>
+            <label class="field"><span class="field__hint">Repository</span><input type="text" id="repoInput" spellcheck="false"></label>
+            <label class="field"><span class="field__hint">Branch</span><input type="text" id="branchInput" spellcheck="false"></label>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Editor -->
+    <section class="editor" id="editor" hidden>
+      <nav class="side" id="sideNav" aria-label="Sections"></nav>
+      <div class="panel" id="panel"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ---------------- Settings ---------------- */
+    const DEFAULT_REPO = { owner: 'ragibneaz', repo: 'ragibneaz.github.io', branch: 'main' };
+    const CONTENT_PATH = 'content.json';
+    const PHOTO_PATH = 'assets/portrait.jpg';
+    const TOKEN_KEY = 'pf-admin-token';
+    const REPO_KEY = 'pf-admin-repo';
+    const PREVIEW_KEY = 'pf-admin-preview';
+    const isLocalHost = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) || location.hostname.endsWith('.localhost');
+
+    const store = {
+      get(k) { try { return sessionStorage.getItem(k) || localStorage.getItem(k); } catch { return null; } },
+      set(k, v, persist) { try { (persist ? localStorage : sessionStorage).setItem(k, v); } catch { /* storage blocked */ } },
+      del(k) { try { sessionStorage.removeItem(k); localStorage.removeItem(k); } catch { /* ignore */ } },
+    };
+
+    let repo = { ...DEFAULT_REPO };
+    try { Object.assign(repo, JSON.parse(localStorage.getItem(REPO_KEY) || '{}')); } catch { /* ignore */ }
+
+    let token = null;
+    let mode = null;        // 'github' | 'local'
+    let data = null;        // the content being edited
+    let sha = null;         // GitHub version of content.json
+    let dirty = false;
+
+    /* ---------------- Helpers ---------------- */
+    const $ = (id) => document.getElementById(id);
+    function h(tag, props, ...kids) {
+      const el = document.createElement(tag);
+      Object.entries(props || {}).forEach(([k, v]) => {
+        if (v == null || v === false) return;
+        if (k === 'class') el.className = v;
+        else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+        else if (['value', 'checked', 'disabled', 'open', 'type', 'rows'].includes(k)) el[k] = v;
+        else el.setAttribute(k, v === true ? '' : v);
+      });
+      kids.flat().forEach((c) => { if (c != null && c !== false) el.append(c.nodeType ? c : String(c)); });
+      return el;
+    }
+    const b64encode = (str) => {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      return btoa(bin);
+    };
+    const b64decode = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
+    const plain = (s) => String(s ?? '').replace(/\*/g, '').replace(/\s*\n\s*/g, ' ').trim();
+
+    let toastTimer;
+    function toast(msg, kind = 'ok', ms = 5000) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.className = `toast show ${kind}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.className = 'toast'; }, ms);
+    }
+
+    /* ---------------- GitHub API ---------------- */
+    async function gh(path, opts = {}) {
+      const res = await fetch(`https://api.github.com${path}`, {
+        ...opts,
+        cache: 'no-store',
+        headers: {
+          Accept: 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28',
+          Authorization: `Bearer ${token}`,
+          ...(opts.body ? { 'Content-Type': 'application/json' } : {}),
+        },
+      });
+      if (!res.ok) {
+        let message = res.statusText;
+        try { message = (await res.json()).message || message; } catch { /* ignore */ }
+        const err = new Error(message);
+        err.status = res.status;
+        throw err;
+      }
+      return res.status === 204 ? null : res.json();
+    }
+    const contentsUrl = (path) => `/repos/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.repo)}/contents/${path}`;
+
+    function explain(err, what) {
+      if (err.status === 401) return 'GitHub didn’t accept this access key. It may be mistyped, expired or deleted.';
+      if (err.status === 403) return /rate limit/i.test(err.message)
+        ? 'GitHub is limiting requests right now. Wait a minute and try again.'
+        : 'This access key can’t change the repository. Give it “Contents: Read and write” for this repository.';
+      if (err.status === 404) return what === 'load'
+        ? `Couldn’t find ${CONTENT_PATH} in ${repo.owner}/${repo.repo}. Check that the key has access to this repository and that ${CONTENT_PATH} has been uploaded.`
+        : 'GitHub couldn’t find the file or repository.';
+      if (err.status === 409 || err.status === 422) return 'The content changed on GitHub since you opened it (maybe from another tab or device). Reload this page to get the latest version, then make your change again.';
+      if (err instanceof TypeError) return 'Couldn’t reach GitHub. Check your internet connection.';
+      return `Something went wrong: ${err.message}`;
+    }
+
+    /* ---------------- Form schema ---------------- */
+    const ACCENT = 'Wrap words in *stars* to make them amber. Press Enter for a new line.';
+    const text = (key, label, hint) => ({ type: 'text', key, label, hint });
+    const area = (key, label, hint, rows = 3) => ({ type: 'textarea', key, label, hint, rows });
+    const list = (key, label, hint) => ({ type: 'list', key, label, hint });
+    const tags = (key, label, hint) => ({ type: 'tags', key, label, hint });
+    const num = (key, label, hint, min, max) => ({ type: 'number', key, label, hint, min, max });
+    const select = (key, label, options, hint) => ({ type: 'select', key, label, options, hint });
+    const group = (key, label, fields) => ({ type: 'group', key, label, fields });
+    const array = (key, label, fields, opts = {}) => ({ type: 'array', key, label, fields, ...opts });
+
+    const TILE_NAMES = ['Tile 1 · bar chart', 'Tile 2 · amber highlight', 'Tile 3 · code', 'Tile 4 · mini chart', 'Tile 5 · pixel grid'];
+
+    const SECTIONS = [
+      {
+        id: 'profile', title: 'Profile', intro: 'Your name and the opening section of the site.',
+        fields: [group('profile', null, [
+          text('firstName', 'Big name — first line'),
+          text('lastName', 'Big name — second line', 'Shown as outlined letters.'),
+          text('name', 'Short name', 'Used in the menu, the loading screen and the footer.'),
+          text('fullName', 'Full name', 'Used in the footer copyright.'),
+          text('eyebrow', 'Small line above your name'),
+          area('tagline', 'Tagline', ACCENT, 2),
+          area('intro', 'Intro sentence'),
+          text('status', 'Availability', 'Shown next to the green dot.'),
+          text('location', 'Location line'),
+          text('footerTag', 'Footer scrolling text', 'Shown after your name in the big footer marquee.'),
+        ])],
+      },
+      { id: 'photo', title: 'Photo', intro: 'Your portrait in the opening section. It is shown in black and white automatically.', special: 'photo' },
+      {
+        id: 'highlights', title: 'Highlights', intro: 'The four numbers under the opening section, and the scrolling skills strip.',
+        fields: [
+          array('highlights', 'Highlights', [
+            text('value', 'Big value', 'A number like 2 or 15+ counts up when it appears.'),
+            text('label', 'Label'),
+          ], { itemLabel: (it) => `${plain(it.value)} — ${plain(it.label)}`, addLabel: 'highlight' }),
+          list('skillsMarquee', 'Scrolling skills', 'One skill per line.'),
+        ],
+      },
+      {
+        id: 'about', title: 'About', intro: 'Section 01.',
+        fields: [group('about', null, [
+          area('text', 'About paragraph', ACCENT, 6),
+          array('facts', 'Fact columns', [text('label', 'Label'), area('value', 'Text', null, 2)], { itemLabel: (it) => it.label, addLabel: 'fact' }),
+        ])],
+      },
+      {
+        id: 'research', title: 'Research', intro: 'Section 02 — your research papers and projects, shown as cards.',
+        fields: [group('research', null, [
+          text('label', 'Section label'),
+          area('title', 'Section title', ACCENT, 2),
+          text('note', 'Note on the right', 'Wrap the number in *stars* to make it amber, e.g. *03* papers.'),
+          array('items', 'Projects', [
+            text('title', 'Title'),
+            text('type', 'Type', 'e.g. Research paper · NLP'),
+            text('status', 'Status badge', 'e.g. Ongoing, Published, Completed. Leave empty to hide.'),
+            area('description', 'Description', null, 4),
+            text('meta', 'Small line', 'e.g. Supervisor — Dr. Name'),
+            tags('tags', 'Tags', 'Separate with commas.'),
+            text('link', 'Link (optional)', 'A paper, GitHub repo or demo. Makes the whole card clickable.'),
+            select('visual', 'Card picture', [['document', 'Documents'], ['pulse', 'Heartbeat line'], ['window', 'App window']]),
+            num('hue', 'Card color (0–360)', '0 red · 38 amber · 120 green · 165 teal · 210 blue · 280 purple', 0, 360),
+          ], { itemLabel: (it) => it.title, addLabel: 'project', defaults: { visual: 'window', hue: 210, status: 'Ongoing' } }),
+          group('cta', 'Last card (invitation to get in touch)', [
+            text('label', 'Small label'),
+            area('title', 'Big text', ACCENT, 2),
+            text('button', 'Button text'),
+          ]),
+        ])],
+      },
+      {
+        id: 'skills', title: 'Skills', intro: 'Section 03 — the five skill tiles and your coursework.',
+        fields: [group('skills', null, [
+          area('title', 'Section title', ACCENT, 2),
+          array('tiles', 'Skill tiles', [
+            text('label', 'Small label'),
+            area('title', 'Title', 'On the amber tile this is shown big — one item per line.', 2),
+            area('text', 'Text', null, 2),
+          ], { fixed: true, itemLabel: (it, i) => `${TILE_NAMES[i] || `Tile ${i + 1}`} — ${plain(it.label)}` }),
+          list('coursework', 'Relevant coursework', 'One course per line.'),
+        ])],
+      },
+      {
+        id: 'approach', title: 'Approach', intro: 'Section 04 — how you work, step by step.',
+        fields: [group('approach', null, [
+          text('label', 'Section label'),
+          area('title', 'Section title', ACCENT, 2),
+          array('steps', 'Steps', [text('title', 'Title'), area('text', 'Text'), text('tag', 'Tag')], { itemLabel: (it) => it.title, addLabel: 'step' }),
+          area('statement', 'Big statement', ACCENT, 2),
+        ])],
+      },
+      {
+        id: 'journey', title: 'Journey', intro: 'Section 05 — education, achievements, training and activities.',
+        fields: [group('journey', null, [
+          area('title', 'Section title', ACCENT, 2),
+          array('groups', 'Groups', [
+            text('title', 'Group name'),
+            array('items', 'Entries', [
+              text('date', 'Date', 'e.g. 2022 — Now or Jun 2023'),
+              text('title', 'Role, degree or award'),
+              text('org', 'Organization'),
+              area('text', 'Description', null, 2),
+            ], { itemLabel: (it) => `${plain(it.date)} · ${plain(it.title)}`, addLabel: 'entry' }),
+          ], { itemLabel: (it) => it.title, addLabel: 'group' }),
+        ])],
+      },
+      {
+        id: 'faq', title: 'FAQ', intro: 'Section 06 — common questions.',
+        fields: [group('faq', null, [
+          area('title', 'Section title', ACCENT, 2),
+          array('items', 'Questions', [text('q', 'Question'), area('a', 'Answer', null, 3)], { itemLabel: (it) => it.q, addLabel: 'question' }),
+        ])],
+      },
+      {
+        id: 'contact', title: 'Contact', intro: 'Section 07 — how people reach you.',
+        fields: [group('contact', null, [
+          area('title', 'Big title', 'One line per row. Wrap words in *stars* to make them amber.', 3),
+          area('text', 'Text'),
+          text('email', 'Email'),
+          array('socials', 'Social links', [text('label', 'Name'), text('url', 'Link')], { itemLabel: (it) => it.label, addLabel: 'link' }),
+          group('button', 'Round button', [
+            area('label', 'Label', 'Press Enter to split it over two lines.', 2),
+            text('url', 'Link', 'mailto:you@example.com, or a booking link like Calendly.'),
+          ]),
+        ])],
+      },
+    ];
+
+    /* ---------------- Form builder ---------------- */
+    function changed() {
+      dirty = true;
+      $('saveState').textContent = 'Unsaved changes';
+      $('saveState').classList.add('is-dirty');
+      $('saveBtn').disabled = false;
+    }
+
+    function fieldWrap(def, control) {
+      return h('label', { class: 'field' },
+        h('span', { class: 'field__label' }, def.label),
+        control,
+        def.hint ? h('span', { class: 'field__hint' }, def.hint) : null);
+    }
+
+    function blankFor(fields, defaults = {}) {
+      const o = {};
+      fields.forEach((f) => {
+        if (f.type === 'array' || f.type === 'list' || f.type === 'tags') o[f.key] = [];
+        else if (f.type === 'group') o[f.key] = blankFor(f.fields);
+        else if (f.type === 'select') o[f.key] = f.options[0][0];
+        else o[f.key] = '';
+      });
+      return Object.assign(o, JSON.parse(JSON.stringify(defaults)));
+    }
+
+    function renderFields(parent, obj, fields) {
+      fields.forEach((def) => parent.append(renderField(obj, def)));
+    }
+
+    function renderField(obj, def) {
+      switch (def.type) {
+        case 'text':
+          return fieldWrap(def, h('input', { type: 'text', value: obj[def.key] ?? '', oninput: (e) => { obj[def.key] = e.target.value; changed(); } }));
+        case 'number':
+          return fieldWrap(def, h('input', {
+            type: 'number', value: obj[def.key] ?? '', min: def.min, max: def.max,
+            oninput: (e) => { obj[def.key] = e.target.value === '' ? '' : Number(e.target.value); changed(); },
+          }));
+        case 'textarea':
+          return fieldWrap(def, h('textarea', { rows: def.rows, value: obj[def.key] ?? '', oninput: (e) => { obj[def.key] = e.target.value; changed(); } }));
+        case 'list':
+          return fieldWrap(def, h('textarea', {
+            rows: Math.min(12, Math.max(4, (obj[def.key] || []).length + 1)), value: (obj[def.key] || []).join('\n'),
+            oninput: (e) => { obj[def.key] = e.target.value.split('\n').map((s) => s.trim()).filter(Boolean); changed(); },
+          }));
+        case 'tags':
+          return fieldWrap(def, h('input', {
+            type: 'text', value: (obj[def.key] || []).join(', '),
+            oninput: (e) => { obj[def.key] = e.target.value.split(',').map((s) => s.trim()).filter(Boolean); changed(); },
+          }));
+        case 'select': {
+          const sel = h('select', { onchange: (e) => { obj[def.key] = e.target.value; changed(); } },
+            def.options.map(([v, l]) => h('option', { value: v }, l)));
+          sel.value = obj[def.key] || def.options[0][0];
+          return fieldWrap(def, sel);
+        }
+        case 'group': {
+          if (!obj[def.key] || typeof obj[def.key] !== 'object') obj[def.key] = {};
+          const box = def.label ? h('fieldset', { class: 'group' }, h('legend', null, def.label)) : h('div', { class: 'stack' });
+          renderFields(box, obj[def.key], def.fields);
+          return box;
+        }
+        case 'array':
+          return renderArray(obj, def);
+        default:
+          return document.createTextNode('');
+      }
+    }
+
+    function renderArray(obj, def) {
+      if (!Array.isArray(obj[def.key])) obj[def.key] = [];
+      const arr = obj[def.key];
+      const listEl = h('div', { class: 'array__list' });
+      const labelOf = (item, i) => plain(def.itemLabel ? def.itemLabel(item, i) : (item.title || item.label)) || `Item ${i + 1}`;
+      const openSet = new WeakSet();
+
+      const draw = () => {
+        listEl.replaceChildren();
+        arr.forEach((item, i) => {
+          const title = h('span', { class: 'item__title' }, labelOf(item, i));
+          const stop = (fn) => (e) => { e.preventDefault(); e.stopPropagation(); fn(); };
+          const actions = def.fixed ? null : h('span', { class: 'item__actions' },
+            h('button', { type: 'button', class: 'mini', title: 'Move up', 'aria-label': 'Move up', disabled: i === 0,
+              onclick: stop(() => { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; changed(); draw(); }) }, '↑'),
+            h('button', { type: 'button', class: 'mini', title: 'Move down', 'aria-label': 'Move down', disabled: i === arr.length - 1,
+              onclick: stop(() => { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; changed(); draw(); }) }, '↓'),
+            h('button', { type: 'button', class: 'mini danger', title: 'Remove', 'aria-label': 'Remove',
+              onclick: stop(() => {
+                if (window.confirm(`Remove “${labelOf(item, i)}”?`)) { arr.splice(i, 1); changed(); draw(); }
+              }) }, '✕'));
+          const body = h('div', { class: 'item__body' });
+          renderFields(body, item, def.fields);
+          body.addEventListener('input', () => { title.textContent = labelOf(item, i); });
+          const det = h('details', { class: 'item', open: openSet.has(item) },
+            h('summary', null, h('span', { class: 'item__num mono' }, String(i + 1).padStart(2, '0')), title, actions),
+            body);
+          det.addEventListener('toggle', () => { if (det.open) openSet.add(item); else openSet.delete(item); });
+          listEl.append(det);
+        });
+      };
+      draw();
+
+      return h('div', { class: 'array' },
+        h('div', { class: 'array__head' },
+          h('span', { class: 'field__label' }, def.label),
+          def.hint ? h('span', { class: 'field__hint' }, def.hint) : null),
+        listEl,
+        def.fixed ? null : h('button', {
+          type: 'button', class: 'btn add',
+          onclick: () => {
+            const item = blankFor(def.fields, def.defaults);
+            arr.push(item);
+            openSet.add(item);
+            changed();
+            draw();
+            listEl.lastElementChild?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            listEl.lastElementChild?.querySelector('input, textarea')?.focus({ preventScroll: true });
+          },
+        }, `+ Add ${def.addLabel || 'item'}`));
+    }
+
+    /* ---------------- Photo ---------------- */
+    function photoUrl() {
+      const bust = `?t=${Date.now()}`;
+      return mode === 'local'
+        ? `${PHOTO_PATH}${bust}`
+        : `https://raw.githubusercontent.com/${repo.owner}/${repo.repo}/${repo.branch}/${PHOTO_PATH}${bust}`;
+    }
+
+    async function photoSha() {
+      try { return (await gh(`${contentsUrl(PHOTO_PATH)}?ref=${encodeURIComponent(repo.branch)}`)).sha; }
+      catch (e) { if (e.status === 404) return null; throw e; }
+    }
+
+    function resizeImage(file, max = 1600) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.naturalWidth * scale);
+          canvas.height = Math.round(img.naturalHeight * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL('image/jpeg', 0.86));
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('That file is not an image this browser can read.')); };
+        img.src = url;
+      });
+    }
+
+    function renderPhoto(panel) {
+      const frame = h('div', { class: 'photo__frame' });
+      const status = h('p', { class: 'field__hint' });
+      let pending = null;
+
+      const showCurrent = () => {
+        frame.replaceChildren(h('p', { class: 'photo__empty mono' }, 'Loading…'));
+        const img = h('img', { alt: 'Current portrait' });
+        img.onload = () => frame.replaceChildren(img);
+        img.onerror = () => frame.replaceChildren(h('p', { class: 'photo__empty mono' }, 'No photo yet — the site shows your initials.'));
+        img.src = photoUrl();
+      };
+
+      const fileInput = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async (e) => {
+        const file = e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+          pending = await resizeImage(file);
+          frame.replaceChildren(h('img', { alt: 'New portrait preview', src: pending }));
+          uploadBtn.disabled = mode !== 'github';
+          cancelBtn.hidden = false;
+          status.textContent = mode === 'github'
+            ? 'Preview of your new photo. Click “Upload photo” to publish it.'
+            : 'Local mode: uploading is only available when signed in on the live admin page.';
+        } catch (err) { toast(err.message, 'bad'); }
+      } });
+
+      const chooseBtn = h('button', { type: 'button', class: 'btn', onclick: () => fileInput.click() }, 'Choose a photo…');
+      const uploadBtn = h('button', { type: 'button', class: 'btn accent', disabled: true, onclick: async () => {
+        if (!pending) return;
+        uploadBtn.disabled = true;
+        status.textContent = 'Uploading…';
+        try {
+          const existing = await photoSha();
+          await gh(contentsUrl(PHOTO_PATH), { method: 'PUT', body: JSON.stringify({
+            message: 'Update portrait photo (admin panel)', content: pending.split(',')[1], branch: repo.branch, ...(existing ? { sha: existing } : {}),
+          }) });
+          pending = null;
+          cancelBtn.hidden = true;
+          status.textContent = 'Photo uploaded. It appears on the site in about a minute (refresh the page to see it).';
+          toast('Photo uploaded — live in about a minute.');
+        } catch (err) {
+          uploadBtn.disabled = false;
+          status.textContent = '';
+          toast(explain(err, 'save'), 'bad', 8000);
+        }
+      } }, 'Upload photo');
+      const cancelBtn = h('button', { type: 'button', class: 'btn', hidden: true, onclick: () => {
+        pending = null; uploadBtn.disabled = true; cancelBtn.hidden = true; status.textContent = ''; showCurrent();
+      } }, 'Cancel');
+      const removeBtn = h('button', { type: 'button', class: 'btn danger', disabled: mode !== 'github', onclick: async () => {
+        if (!window.confirm('Remove your photo from the site? The site will show your initials instead.')) return;
+        try {
+          const existing = await photoSha();
+          if (!existing) { toast('There is no photo to remove.', 'bad'); return; }
+          await gh(contentsUrl(PHOTO_PATH), { method: 'DELETE', body: JSON.stringify({ message: 'Remove portrait photo (admin panel)', sha: existing, branch: repo.branch }) });
+          toast('Photo removed — the site updates in about a minute.');
+          showCurrent();
+        } catch (err) { toast(explain(err, 'save'), 'bad', 8000); }
+      } }, 'Remove photo');
+
+      panel.append(h('div', { class: 'photo' },
+        frame,
+        h('div', { class: 'photo__actions' },
+          h('p', { class: 'muted' }, 'Use a portrait (taller than wide) with your face near the top. Large photos are resized automatically.'),
+          h('div', { class: 'row' }, chooseBtn, uploadBtn, cancelBtn),
+          status,
+          h('div', { class: 'row' }, removeBtn),
+          fileInput)));
+      showCurrent();
+    }
+
+    /* ---------------- Editor ---------------- */
+    let current = null;
+    function openSection(id) {
+      const section = SECTIONS.find((s) => s.id === id) || SECTIONS[0];
+      current = section.id;
+      document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('is-active', b.dataset.id === section.id));
+      const panel = $('panel');
+      panel.replaceChildren(
+        h('p', { class: 'mono' }, 'Editing'),
+        h('h2', null, section.title),
+        h('p', { class: 'intro' }, section.intro || ''));
+      if (section.special === 'photo') renderPhoto(panel);
+      else {
+        const box = h('div', { class: 'stack' });
+        renderFields(box, data, section.fields);
+        panel.append(box);
+      }
+      history.replaceState(null, '', `#${section.id}`);
+      window.scrollTo(0, 0);
+    }
+
+    function openEditor() {
+      $('signin').hidden = true;
+      $('editor').hidden = false;
+      $('topActions').hidden = false;
+      $('viewSiteBtn').href = mode === 'local' ? './' : `https://${repo.repo.endsWith('.github.io') ? repo.repo : `${repo.owner}.github.io/${repo.repo}`}/`;
+
+      const nav = $('sideNav');
+      nav.replaceChildren(
+        ...SECTIONS.map((s, i) => h('button', { type: 'button', class: 'nav-item', 'data-id': s.id, onclick: () => openSection(s.id) },
+          h('span', { class: 'mono' }, String(i + 1).padStart(2, '0')), s.title)),
+        h('div', { class: 'side__foot' },
+          h('p', { class: 'mode-badge' }, mode === 'local'
+            ? 'Local mode — “Save” downloads content.json instead of publishing.'
+            : `Signed in · ${repo.owner}/${repo.repo}`),
+          h('button', { type: 'button', class: 'btn', onclick: downloadBackup }, 'Download backup')));
+      openSection(location.hash.slice(1));
+    }
+
+    function downloadBackup() {
+      const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
+      const a = h('a', { href: URL.createObjectURL(blob), download: 'content.json' });
+      document.body.append(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    }
+
+    async function save() {
+      if (!dirty) return;
+      const json = JSON.stringify(data, null, 2) + '\n';
+      if (mode === 'local') {
+        downloadBackup();
+        dirty = false;
+        $('saveState').textContent = 'Downloaded content.json';
+        $('saveState').classList.remove('is-dirty');
+        $('saveBtn').disabled = true;
+        toast('Local mode: downloaded content.json. Replace the file in your project folder with it.');
+        return;
+      }
+      $('saveBtn').disabled = true;
+      $('saveState').textContent = 'Saving…';
+      try {
+        const res = await gh(contentsUrl(CONTENT_PATH), { method: 'PUT', body: JSON.stringify({
+          message: 'Update portfolio content (admin panel)', content: b64encode(json), sha, branch: repo.branch,
+        }) });
+        sha = res.content.sha;
+        dirty = false;
+        $('saveState').textContent = 'Saved · live in ~1 min';
+        $('saveState').classList.remove('is-dirty');
+        toast('Saved! Your site updates in about a minute.');
+      } catch (err) {
+        $('saveBtn').disabled = false;
+        $('saveState').textContent = 'Not saved';
+        toast(explain(err, 'save'), 'bad', 9000);
+      }
+    }
+
+    function preview() {
+      try {
+        localStorage.setItem(PREVIEW_KEY, JSON.stringify(data));
+        window.open('./?preview=1', '_blank', 'noopener');
+      } catch {
+        toast('Preview needs browser storage, which is blocked here.', 'bad');
+      }
+    }
+
+    /* ---------------- Sign in / out ---------------- */
+    async function signIn(tok, remember) {
+      token = tok.trim();
+      const err = $('signinError');
+      err.hidden = true;
+      $('signinBtn').disabled = true;
+      $('signinBtn').textContent = 'Signing in…';
+      try {
+        const file = await gh(`${contentsUrl(CONTENT_PATH)}?ref=${encodeURIComponent(repo.branch)}`);
+        data = JSON.parse(b64decode(file.content));
+        sha = file.sha;
+        mode = 'github';
+        store.set(TOKEN_KEY, token, remember);
+        openEditor();
+      } catch (e) {
+        token = null;
+        store.del(TOKEN_KEY);
+        err.textContent = e instanceof SyntaxError ? `${CONTENT_PATH} on GitHub isn’t valid JSON.` : explain(e, 'load');
+        err.hidden = false;
+        $('signin').hidden = false;
+      } finally {
+        $('signinBtn').disabled = false;
+        $('signinBtn').textContent = 'Sign in';
+      }
+    }
+
+    async function startLocal() {
+      try {
+        const res = await fetch(`${CONTENT_PATH}?t=${Date.now()}`, { cache: 'no-store' });
+        data = await res.json();
+        mode = 'local';
+        openEditor();
+      } catch {
+        toast(`Couldn’t read ${CONTENT_PATH} from this folder.`, 'bad');
+      }
+    }
+
+    function signOut() {
+      if (dirty && !window.confirm('You have unsaved changes. Sign out anyway?')) return;
+      dirty = false;
+      store.del(TOKEN_KEY);
+      try { localStorage.removeItem(PREVIEW_KEY); } catch { /* ignore */ }
+      location.hash = '';
+      location.reload();
+    }
+
+    /* ---------------- Wire up ---------------- */
+    const showRepo = () => {
+      $('repoLabel').textContent = `${repo.owner}/${repo.repo}`;
+      $('repoNameHelp').textContent = repo.repo;
+    };
+    $('ownerInput').value = repo.owner;
+    $('repoInput').value = repo.repo;
+    $('branchInput').value = repo.branch;
+    ['ownerInput', 'repoInput', 'branchInput'].forEach((id) => $(id).addEventListener('change', () => {
+      repo = { owner: $('ownerInput').value.trim() || DEFAULT_REPO.owner, repo: $('repoInput').value.trim() || DEFAULT_REPO.repo, branch: $('branchInput').value.trim() || DEFAULT_REPO.branch };
+      try { localStorage.setItem(REPO_KEY, JSON.stringify(repo)); } catch { /* ignore */ }
+      showRepo();
+    }));
+    showRepo();
+
+    $('signinForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      signIn($('tokenInput').value, $('rememberInput').checked);
+      $('tokenInput').value = '';
+    });
+    $('localBtn').hidden = !isLocalHost;
+    $('localBtn').addEventListener('click', startLocal);
+    $('saveBtn').addEventListener('click', save);
+    $('previewBtn').addEventListener('click', preview);
+    $('signOutBtn').addEventListener('click', signOut);
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's' && mode) { e.preventDefault(); save(); }
+    });
+    window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+    const saved = store.get(TOKEN_KEY);
+    if (saved) {
+      let persisted = false;
+      try { persisted = localStorage.getItem(TOKEN_KEY) === saved; } catch { /* ignore */ }
+      signIn(saved, persisted);
+    }
+  })();
+  </script>
+</body>
+</html>

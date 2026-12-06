@@ -1,6 +1,7 @@
-/* Ragib Neaz — Portfolio interactions
-   Works without GSAP (static fallback); animations layer on top when available. */
-(() => {
+/* Ragib Neaz — Portfolio
+   1) Loads content.json and fills the page (edit content at /admin.html).
+   2) Adds interactions; animations layer on top when GSAP is available. */
+(async () => {
   const root = document.documentElement;
   root.setAttribute('data-ready', '');
 
@@ -11,6 +12,187 @@
 
   if (!motion) root.classList.remove('motion');
   const loader = document.querySelector('.loader');
+
+  /* =========================================================
+     Content
+     ========================================================= */
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+  // *word* → accent color, new line → line break
+  const fmt = (s) => esc(s).replace(/\*([^*\n]+)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
+  const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+  const safeUrl = (u) => {
+    const s = String(u || '').trim();
+    return /^(javascript|data|vbscript):/i.test(s) ? '' : s;
+  };
+  const delay = (i, step = 0.08, per = 4) => `--d:${((i % per) * step).toFixed(2)}s`;
+  const tags = (list) => (list || []).filter(Boolean).map((t) => `<span class="tag">${esc(t)}</span>`).join('');
+  const marquee = (items) => {
+    const group = items.map((t) => `<span${t.accent ? ' class="accent"' : ''}>${esc(t.text ?? t)}</span>`).join('');
+    return `<div class="marquee__group">${group}</div><div class="marquee__group" aria-hidden="true">${group}</div>`;
+  };
+
+  const cardVisuals = {
+    document: () => '<div class="doc" aria-hidden="true"><div class="doc__page"><b></b><b></b><b class="hl"></b><b></b><b class="hl"></b><b></b></div><div class="doc__page"><b></b><b class="hl"></b><b></b><b></b><b class="hl"></b><b></b></div></div>',
+    pulse: () => '<svg class="pulse" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,70 60,70 80,70 95,30 110,100 125,15 140,85 155,70 230,70 245,50 260,90 275,70 400,70" /></svg>',
+    window: () => '<div class="mock" aria-hidden="true"><div class="mock__bar"><i></i><i></i><i></i></div><div class="mock__body"><b></b><b></b><b></b><b></b></div></div>',
+  };
+
+  const tileLayout = [
+    { cls: 'tile--a', visual: '<div class="chart" aria-hidden="true"><div class="bars"><span style="--v:30%"></span><span style="--v:44%"></span><span style="--v:55%"></span><span style="--v:66%"></span><span style="--v:76%"></span><span style="--v:84%"></span><span style="--v:91%"></span></div><div class="chart__labels mono"><span>Ep 1</span><span>Ep 2</span><span>Ep 3</span><span>Ep 4</span><span>Ep 5</span><span>Ep 6</span><span>Ep 7</span></div></div>' },
+    { cls: 'tile--b tile--accent', accent: true },
+    { cls: 'tile--c', visual: '<pre class="code mono" aria-hidden="true">clauses = <span class="accent">extract</span>(contract)\nscore   = <span class="accent">compare</span>(a, b)\n<span class="muted"># → 0.92 similar</span></pre>' },
+    { cls: 'tile--d', visual: '<div class="spark" aria-hidden="true"><i style="--v:40%"></i><i style="--v:65%"></i><i style="--v:50%"></i><i style="--v:80%"></i><i style="--v:70%"></i><i style="--v:95%"></i></div>' },
+    { cls: 'tile--e', visual: '<div class="grid-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' },
+  ];
+
+  const lists = {
+    highlights: (items) => items.map((h, i) => {
+      const m = String(h.value ?? '').match(/^(\D*)(\d+)(\D*)$/);
+      const value = m ? `${esc(m[1])}<span data-count="${m[2]}">${m[2]}</span>${esc(m[3])}` : esc(h.value);
+      return `<div class="stat" data-reveal style="${delay(i)}"><span class="stat__num">${value}</span><span class="mono">${esc(h.label)}</span></div>`;
+    }).join(''),
+
+    skillsMarquee: (items) => marquee(items),
+
+    'about.facts': (items) => items.map((f, i) => (
+      `<div data-reveal style="${delay(i, 0.08, 3)}"><dt class="mono">${esc(f.label)}</dt><dd>${fmt(f.value)}</dd></div>`
+    )).join(''),
+
+    'research.items': (items, data) => {
+      const cards = items.map((p, i) => {
+        const link = safeUrl(p.link);
+        const tag = link ? 'a' : 'article';
+        const attrs = link ? ` href="${esc(link)}" target="_blank" rel="noopener"` : '';
+        const hue = Math.max(0, Math.min(360, Number(p.hue) || 38));
+        const visual = (cardVisuals[p.visual] || cardVisuals.window)();
+        return `<${tag} class="card card--wide"${attrs}>
+          <div class="card__top mono"><span>${esc(p.type)}</span>${p.status ? `<span class="badge">${esc(p.status)}</span>` : ''}</div>
+          <div class="card__art" style="--h:${hue}">${visual}<span class="card__num">${String(i + 1).padStart(2, '0')}</span></div>
+          <h3 class="card__title">${fmt(p.title)}</h3>
+          <p class="card__desc">${fmt(p.description)}</p>
+          ${p.meta ? `<p class="card__meta mono">${esc(p.meta)}</p>` : ''}
+          <div class="tags">${tags(p.tags)}</div>
+        </${tag}>`;
+      }).join('');
+      const cta = data.research.cta || {};
+      return `${cards}<a class="card card--cta" href="#contact">
+        <span class="mono">${esc(cta.label)}</span>
+        <span class="card--cta__title">${fmt(cta.title)}</span>
+        <span class="btn btn--accent">${esc(cta.button || 'Get in touch')} <span aria-hidden="true">↗</span></span>
+      </a>`;
+    },
+
+    'skills.tiles': (items) => items.map((t, i) => {
+      const layout = tileLayout[i] || { cls: 'tile--c' };
+      if (layout.accent) {
+        return `<article class="tile ${layout.cls}" data-reveal style="${delay(i, 0.08, 2)}">
+          <span class="mono">${esc(t.label)}</span>
+          <div><span class="tile__big tile__big--list">${fmt(t.title)}</span>${t.text ? `<p>${fmt(t.text)}</p>` : ''}</div>
+        </article>`;
+      }
+      return `<article class="tile ${layout.cls}" data-reveal style="${delay(i, 0.08, 3)}">
+        <div><span class="mono">${esc(t.label)}</span><h3 class="tile__title">${fmt(t.title)}</h3><p>${fmt(t.text)}</p></div>
+        ${layout.visual || ''}
+      </article>`;
+    }).join(''),
+
+    'skills.coursework': (items) => tags(items),
+
+    'approach.steps': (items) => items.map((s, i) => (
+      `<article class="step" data-reveal style="${delay(i)}">
+        <span class="step__num">${String(i + 1).padStart(2, '0')}</span>
+        <h3 class="step__title">${fmt(s.title)}</h3>
+        <p>${fmt(s.text)}</p>
+        ${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ''}
+      </article>`
+    )).join(''),
+
+    'journey.groups': (groups) => groups.map((g) => (
+      `<div class="jobs-group">
+        <h3 class="jobs-group__title mono">${esc(g.title)}</h3>
+        <div class="jobs">${(g.items || []).map((j, i) => (
+          `<div class="job" data-reveal style="${delay(i, 0.08, 3)}"><span class="job__date">${esc(j.date)}</span><h3>${fmt(j.title)}</h3><p class="job__co">${esc(j.org)}</p><p>${fmt(j.text)}</p></div>`
+        )).join('')}</div>
+      </div>`
+    )).join(''),
+
+    'faq.items': (items) => items.map((f) => (
+      `<details data-reveal><summary>${esc(f.q)}</summary><p>${fmt(f.a)}</p></details>`
+    )).join(''),
+
+    'contact.socials': (items) => items.map((s) => (
+      `<li><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)} ↗</a></li>`
+    )).join(''),
+
+    footerMarquee: (_, data) => marquee([
+      data.profile.name, { text: '✦', accent: true }, data.profile.footerTag, { text: '✦', accent: true },
+    ]),
+  };
+
+  const render = (data) => {
+    document.querySelectorAll('[data-text]').forEach((el) => { el.innerHTML = fmt(get(data, el.dataset.text)); });
+    document.querySelectorAll('[data-lines]').forEach((el) => {
+      el.innerHTML = String(get(data, el.dataset.lines) || '').split('\n')
+        .map((l) => `<span class="line"><span>${fmt(l)}</span></span>`).join('');
+    });
+    document.querySelectorAll('[data-list]').forEach((el) => {
+      const key = el.dataset.list;
+      const build = lists[key];
+      if (build) el.innerHTML = build(get(data, key) || [], data);
+    });
+
+    const p = data.profile || {};
+    const name = p.name || `${p.firstName || ''} ${p.lastName || ''}`.trim();
+    document.querySelector('.hero__name')?.setAttribute('aria-label', name);
+    document.querySelectorAll('[data-initials]').forEach((el) => {
+      el.textContent = `${(p.firstName || '')[0] || ''}${(p.lastName || '')[0] || ''}`.toUpperCase();
+    });
+    const img = document.querySelector('.hero__portrait img');
+    if (img) img.alt = `${name}, portrait`;
+
+    const c = data.contact || {};
+    document.querySelectorAll('[data-email]').forEach((el) => {
+      el.textContent = c.email || '';
+      el.href = c.email ? `mailto:${c.email}` : '#contact';
+    });
+    document.querySelectorAll('[data-cta]').forEach((el) => {
+      const url = safeUrl(c.button && c.button.url) || (c.email ? `mailto:${c.email}` : '#contact');
+      el.href = url;
+      if (/^https?:/i.test(url)) { el.target = '_blank'; el.rel = 'noopener'; }
+    });
+  };
+
+  // ?preview=1 shows unsaved edits from the admin panel (stored in this browser only)
+  const readPreview = () => {
+    if (!new URLSearchParams(location.search).has('preview')) return null;
+    try { return JSON.parse(localStorage.getItem('pf-admin-preview') || 'null'); } catch { return null; }
+  };
+
+  try {
+    let content = readPreview();
+    if (content) {
+      document.body.insertAdjacentHTML('beforeend',
+        '<div style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:300;padding:8px 14px;border-radius:999px;background:#FFB224;color:#0A0A0B;font:600 13px/1.2 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)">Preview — these changes are not published yet</div>');
+    } else {
+      const res = await fetch('content.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      content = await res.json();
+    }
+    render(content);
+  } catch (err) {
+    console.error('Could not load content.json', err);
+    const main = document.querySelector('main');
+    if (main) main.innerHTML = '<p class="wrap noscript">Sorry — the content could not be loaded. Please refresh the page.</p>';
+    if (loader) loader.remove();
+    root.classList.remove('motion');
+    return;
+  }
+
+  /* =========================================================
+     Interactions
+     ========================================================= */
 
   /* ---------- Footer year ---------- */
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
@@ -185,6 +367,7 @@
 
   document.querySelectorAll('[data-words]').forEach((el) => {
     const words = splitWords(el);
+    if (!words.length) return;
     gsap.fromTo(words, { opacity: 0.14 }, {
       opacity: 1, ease: 'none', stagger: 0.05,
       scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 50%', scrub: true },
@@ -205,7 +388,7 @@
     });
   });
 
-  /* ---------- Horizontal work gallery (desktop) ---------- */
+  /* ---------- Horizontal research gallery (desktop) ---------- */
   const work = document.querySelector('.work');
   const track = work.querySelector('.work__track');
   const bar = work.querySelector('.work__bar span');

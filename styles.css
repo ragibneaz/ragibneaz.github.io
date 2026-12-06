@@ -619,3 +619,6 @@ em { font-style: normal; color: var(--accent); }
   .js [data-reveal] { opacity: 1; transform: none; }
   .js .bars span { transform: none; }
 }
+
+/* ---------- Notices ---------- */
+.noscript { padding-top: 140px; padding-bottom: 80px; color: var(--muted); }

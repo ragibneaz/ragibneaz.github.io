@@ -1,0 +1,137 @@
+{
+  "profile": {
+    "name": "Ragib Neaz",
+    "fullName": "MD Ragib Neaz Rafsan",
+    "firstName": "Ragib",
+    "lastName": "Neaz",
+    "eyebrow": "AI / ML · Computer Science — Portfolio ’26",
+    "tagline": "Data in.\n*Insight out.*",
+    "intro": "Computer Science student at NIT Hamirpur building machine learning and NLP models — from legal documents to medical data.",
+    "status": "Open to AI/ML roles & research",
+    "location": "NIT Hamirpur, India · From Bogura, Bangladesh",
+    "footerTag": "Machine Learning"
+  },
+  "highlights": [
+    { "value": "2", "label": "Research papers in progress" },
+    { "value": "ICCR", "label": "Scholar, 2022 — now" },
+    { "value": "Aspire", "label": "Leadership Program ’23" },
+    { "value": "NIT", "label": "B.Tech CSE, Hamirpur" }
+  ],
+  "skillsMarquee": ["Python", "PyTorch", "TensorFlow", "NLP", "Transformers", "OpenCV", "C++", "SQL", "Tableau", "Ollama", "GitHub", "LaTeX"],
+  "about": {
+    "text": "I’m a Computer Science student from *Bangladesh,* studying at NIT Hamirpur on an ICCR scholarship. I build machine learning models for problems that matter — reading *legal contracts* and predicting *patient health* — and I care about making them accurate enough to trust.",
+    "facts": [
+      { "label": "Studying", "value": "B.Tech, Computer Science & Engineering — NIT Hamirpur (2022 — now)" },
+      { "label": "Research focus", "value": "Machine learning, NLP, transformers, medical data analysis" },
+      { "label": "Currently", "value": "Two research papers in progress at NIT Hamirpur" }
+    ]
+  },
+  "research": {
+    "label": "Research & projects",
+    "title": "Work in\n*progress*",
+    "note": "*02* papers · NIT Hamirpur",
+    "items": [
+      {
+        "title": "Legal Clause Analyzer & Document Comparator",
+        "type": "Research paper · NLP",
+        "status": "Ongoing",
+        "description": "An intelligent system that extracts clauses from legal documents and compares them by meaning. I build the ML/NLP models, prepare datasets, experiment with transformer architectures and tune for accuracy.",
+        "meta": "Supervisor — Dr. Naveen Chauhan",
+        "tags": ["NLP", "Transformers", "Semantic similarity", "PyTorch"],
+        "link": "",
+        "visual": "document",
+        "hue": 38
+      },
+      {
+        "title": "Disease Prediction with Machine Learning",
+        "type": "Research paper · Healthcare ML",
+        "status": "Ongoing",
+        "description": "A model trained on medical data for early, accurate prediction of patient health outcomes. I preprocess the datasets, engineer features, then train, evaluate and optimize the predictive models.",
+        "meta": "Supervisor — Dr. Dharmendra Prasad Mahato",
+        "tags": ["Medical data", "Feature engineering", "Classification", "Python"],
+        "link": "",
+        "visual": "pulse",
+        "hue": 165
+      }
+    ],
+    "cta": {
+      "label": "Research · internships · roles",
+      "title": "Let’s\n*collaborate*",
+      "button": "Get in touch"
+    }
+  },
+  "skills": {
+    "title": "What I\n*work with*",
+    "tiles": [
+      { "label": "Machine learning", "title": "Train. Evaluate. Improve.", "text": "From classic models to deep learning in PyTorch and TensorFlow — preprocessing, feature engineering, training and tuning for accuracy." },
+      { "label": "Languages", "title": "Python\nC++\nSQL", "text": "" },
+      { "label": "NLP & LLMs", "title": "Teaching models to read", "text": "Transformers, semantic comparison and local LLMs with Ollama." },
+      { "label": "Data analytics", "title": "Make the data talk", "text": "SQL, Tableau and Python for cleaning, analysis and clear dashboards." },
+      { "label": "Computer vision", "title": "Seeing in pixels", "text": "Digital image processing and OpenCV, plus OCI AI vision tools." }
+    ],
+    "coursework": ["Data Structures & Algorithms", "Design & Analysis of Algorithms", "DBMS", "Discrete Structures", "Artificial Intelligence", "Digital Image Processing", "Data Analytics", "Computer Networks", "Wireless Sensor Networks"]
+  },
+  "approach": {
+    "label": "Approach",
+    "title": "How I\n*do research*",
+    "steps": [
+      { "title": "Question", "text": "Define the problem and read what’s already been done, using solid qualitative and quantitative research methods.", "tag": "Literature review" },
+      { "title": "Data", "text": "Collect, clean and preprocess datasets, then engineer the features that actually carry signal.", "tag": "Preprocessing" },
+      { "title": "Model", "text": "Experiment with architectures — from classic ML to transformers — and train, evaluate, compare.", "tag": "PyTorch · TensorFlow" },
+      { "title": "Refine", "text": "Optimize for accuracy and reliability, then document the results clearly in a paper.", "tag": "LaTeX · Paper" }
+    ],
+    "statement": "A model is only useful if people can *trust* it — in a courtroom or in a clinic."
+  },
+  "journey": {
+    "title": "Education &\n*experience*",
+    "groups": [
+      {
+        "title": "Education",
+        "items": [
+          { "date": "2022 — Now", "title": "B.Tech, Computer Science & Engineering", "org": "National Institute of Technology, Hamirpur", "text": "Himachal Pradesh, India." },
+          { "date": "2020", "title": "Higher Secondary Certificate", "org": "Govt. Azizul Haque College, Bogura", "text": "Bogura, Bangladesh." },
+          { "date": "2018", "title": "Secondary School Certificate", "org": "Police Lines School and College, Bogura", "text": "Bogura, Bangladesh." }
+        ]
+      },
+      {
+        "title": "Achievements & training",
+        "items": [
+          { "date": "2022 — Now", "title": "ICCR Scholarship", "org": "Indian Council for Cultural Relations", "text": "Awarded the ICCR Scholarship to study Computer Science in India." },
+          { "date": "Jun 2023", "title": "Aspire Leadership Program", "org": "Aspire Institute · Harvard Business School", "text": "Selected for the Aspire Institute Leadership Program." },
+          { "date": "Oct 2025", "title": "OCI AI Foundations", "org": "Oracle", "text": "AI, ML and generative AI on Oracle Cloud — data science, language models and computer vision services." },
+          { "date": "Apr 2025", "title": "Understanding Research Methods", "org": "University of London", "text": "Qualitative and quantitative methods, data collection and analysis frameworks." },
+          { "date": "Feb 2025", "title": "Volunteer, ICAMS 2025", "org": "Int’l Conference on AI, ML & Intelligent Systems", "text": "Helped run the conference at NIT Hamirpur and connected with researchers in the field." }
+        ]
+      },
+      {
+        "title": "Leadership & activities",
+        "items": [
+          { "date": "Sep 2023 — Mar 2024", "title": "Executive Member", "org": "English Club, NIT Hamirpur", "text": "Worked in the Creative and Designing team." },
+          { "date": "Sep — Dec 2023", "title": "Head of Social Media", "org": "Swachh Bharat Abhiyan, NIT Hamirpur", "text": "Led the social media management team." },
+          { "date": "Jan — Sep 2023", "title": "Front-End Web Developer", "org": "PIXONOIDS, NIT Hamirpur", "text": "Built front-end web pages as a general member." }
+        ]
+      }
+    ]
+  },
+  "faq": {
+    "title": "Good\n*questions*",
+    "items": [
+      { "q": "What are you looking for?", "a": "AI/ML internships, research collaborations, and full-time roles in machine learning or data science after I graduate." },
+      { "q": "What is your research about?", "a": "Two papers at NIT Hamirpur: NLP models that extract and compare clauses in legal documents, and machine learning that predicts patient health outcomes from medical data." },
+      { "q": "Which tools do you use?", "a": "Python, C++ and SQL; PyTorch and TensorFlow for deep learning; OpenCV for vision; Ollama for local LLMs; Tableau for analytics; GitHub and LaTeX for collaboration and writing." },
+      { "q": "Can I read your papers?", "a": "Both are still in progress. I’m happy to talk through the approach and results so far — just reach out." },
+      { "q": "Do you also do web and design work?", "a": "Yes. I worked as a front-end web developer with PIXONOIDS and on the creative and design team of the English Club at NIT Hamirpur." }
+    ]
+  },
+  "contact": {
+    "title": "Let’s build\nsomething\n*intelligent*",
+    "text": "Open to AI/ML internships, research collaborations and full-time roles. Have a problem that data could solve? I’d love to hear about it.",
+    "email": "ragibneaz@gmail.com",
+    "socials": [
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/ragibneaz/" },
+      { "label": "Instagram", "url": "https://www.instagram.com/ragib.neaz/" },
+      { "label": "Facebook", "url": "https://www.facebook.com/ragibneaz/" }
+    ],
+    "button": { "label": "Email\nme", "url": "mailto:ragibneaz@gmail.com" }
+  }
+}
