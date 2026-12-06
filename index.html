@@ -1,118 +1,391 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ragib Neaz</title>
-    <link rel="stylesheet" href="./style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ragib Neaz — AI/ML &amp; Computer Science</title>
+  <meta name="description" content="MD Ragib Neaz Rafsan — Computer Science student at NIT Hamirpur working on machine learning and NLP research for law and healthcare.">
+  <meta name="theme-color" content="#0A0A0B">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Ragib Neaz — AI/ML & Computer Science">
+  <meta property="og:description" content="Machine learning and NLP research at NIT Hamirpur — from legal documents to medical data.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+    // Flags for progressive enhancement. If animations fail to start, the page falls back to static.
+    (function (d) {
+      var r = d.documentElement;
+      r.classList.add('js');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        r.classList.add('motion');
+        setTimeout(function () { if (!r.hasAttribute('data-ready')) r.classList.remove('motion'); }, 5000);
+      }
+    })(document);
+  </script>
 </head>
 <body>
-<div id="header">
-    <div class="container">
-        <nav>
-            <ul id="sidemenu">
-                <li><a href="#header">Home</a></a></li>
-                <li><a href="#about">About</a></a></li>
-                <li><a href="#myfriends">My Friends</a></a></li>
-                <li><a href="#hobbies">Hobbies</a></a></li>
-                <li><a href="#contact">Contact</a></a></li> 
-            </ul>
-        </nav>
-        <div class="header-text">
-            <h1><br></br>Hi, I'm Ragib Neaz, an enthusiastic learner.</h1>
-        </div>
-    </div>
-</div>
-<!-----------about----------->
-<div id="about">
-    <div class="container">
-        <div class="row">
-            <div class="about-col-1">
-                <img src="./me.jpg" height="400" alt="">
-            </div>
-            <div class="about-col-2">
-                <h1 class="sub-title">About Me</h1>
-                <p>I'm Ragib Neaz Rafsan from Bangladesh. Currently, I'm pursuing B.Tech. Computer Science and Engineering at NIT, Hamirpur. I'm an entry level web developer. I like to travel and click photos.</p>
-                <div class="tab-titles">
-                    <h3><br></br>Skills<br></br></h3>
-                    <ul>
-                        <li>Html</li>
-                        <li>css</li>
-                        <li>Creative</li>
-                        <li>Communication</li>
-                        <li>Problem Solving</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<!-----------myfriends----------->
-<div id="myfriends">
-    <div class="container">
-        <div class="row">
-            <div class="about-col-1">
-                <h1 class="sub-title">My Friends</h1>
-                <ul>
-                    <li><h3>Harsh</h3></li>
-                    <p>Harsh is my roommate and my first friend in India.</p>
-                    <li><h3>Saaransh</h3></li>
-                    <p>Saaransh is also my roommate, classmate and a good friend.</p>
-                    <li><h3>Subhash</h3></li>
-                    <p>A Nepali friend of mine in India.</p>
-                    <li><h3>Sushmoy</h3></li>
-                    <p>He is my Bangladeshi friend.</p>
-                    <li><h3>Sajid</h3></li>
-                    <p>He is my Bangladeshi friend.</p>
-                    <li><h3>Fahim</h3></li>
-                    <p>He is my Bangladeshi friend.</p>
-                </ul>
-            </div>
-            <div class="about-col-2">
-                <img src="./friends.jpg" height="350" alt="">
-            </div>
-        </div>
-    </div>
-</div>
-<!-----------hobbies----------->
-<div id="hobbies">
-    <div class="container">
-        <div class="row">
-            <div class="about-col-1">
-                <img src="./guitar.jpg" height="400"alt="">
-            </div>
-            <div class="about-col-2">
-            <ul>
-                <h1 class="sub-title">Hobbies<br></br></h1>
-                <li><h3>Playing Guitar</h3></li>
-                <p>I play guitar when I sing.</p>
-                <li><h3>Badminton</h3></li>
-                <p>I play badminton at KBH.</p>
-                <li><h3>Watching Football</h3></li>
-                <p>I like to watch football.</p>
-            </ul>
-            </div>
-        </div>
-    </div>
-</div>
-<!-----------contact----------->
-<div id="contact">
-    <div class="container">
-        <div class="row">
-            <div class="contact-left">
-                <h1 class="sub-title">Contact Me</h1>
-                <p>ragibneaz@gmail.com</p>
-                <p>+917018462112</p>
-                <a href="Ragib Neaz's CV.docx" download class="btn btn2">Download CV</a>
-            </div>
-            </div>
-        </div>
-        <div class="copyright">
-            <p><center>© Ragib Neaz | All rights reserved</center></p>
-        </div>
-    </div>
-</div>
 
+  <!-- Preloader -->
+  <div class="loader" aria-hidden="true">
+    <span class="mono loader__label">Ragib Neaz — Portfolio</span>
+    <span class="loader__count">0</span>
+  </div>
+
+  <div class="cursor" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <a href="#top" class="nav__logo">Ragib Neaz</a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="#work">Research</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="btn btn--small">Let’s talk <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__portrait">
+        <!-- EDIT: put your photo at assets/portrait.jpg (portrait orientation works best) -->
+        <div class="portrait-fallback" aria-hidden="true">
+          <span>RN</span>
+        </div>
+        <img src="assets/portrait.jpg" alt="Ragib Neaz, portrait" onerror="this.remove()">
+        <i class="vf vf--tl"></i><i class="vf vf--tr"></i><i class="vf vf--bl"></i><i class="vf vf--br"></i>
+      </div>
+
+      <div class="wrap hero__inner">
+        <p class="mono hero__eyebrow" data-hero-fade>AI / ML · Computer Science — Portfolio ’26</p>
+
+        <h1 class="hero__name" aria-label="Ragib Neaz">
+          <span class="line" aria-hidden="true"><span>Ragib</span></span>
+          <span class="line line--outline" aria-hidden="true"><span>Neaz</span></span>
+        </h1>
+
+        <div class="hero__bottom">
+          <p class="hero__tag" data-hero-fade>Data in.<br><em>Insight out.</em></p>
+          <p class="hero__intro" data-hero-fade>Computer Science student at NIT Hamirpur building machine learning and NLP models — from legal documents to medical data.</p>
+          <div class="hero__meta" data-hero-fade>
+            <p class="status"><span class="dot"></span> Open to AI/ML roles &amp; research</p>
+            <p class="mono">NIT Hamirpur, India · From Bogura, Bangladesh</p>
+          </div>
+          <a href="#about" class="hero__scroll mono" data-hero-fade>Scroll <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section class="trust" aria-label="Highlights">
+      <div class="wrap stats">
+        <div class="stat" data-reveal><span class="stat__num"><span data-count="2">2</span></span><span class="mono">Research papers in progress</span></div>
+        <div class="stat" data-reveal style="--d:.08s"><span class="stat__num">ICCR</span><span class="mono">Scholar, 2022 — now</span></div>
+        <div class="stat" data-reveal style="--d:.16s"><span class="stat__num">Aspire</span><span class="mono">Leadership Program ’23</span></div>
+        <div class="stat" data-reveal style="--d:.24s"><span class="stat__num">NIT</span><span class="mono">B.Tech CSE, Hamirpur</span></div>
+      </div>
+      <div class="marquee marquee--clients" aria-label="Skills">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>NLP</span><span>Transformers</span><span>OpenCV</span><span>C++</span><span>SQL</span><span>Tableau</span><span>Ollama</span><span>GitHub</span><span>LaTeX</span>
+          </div>
+          <div class="marquee__group" aria-hidden="true">
+            <span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>NLP</span><span>Transformers</span><span>OpenCV</span><span>C++</span><span>SQL</span><span>Tableau</span><span>Ollama</span><span>GitHub</span><span>LaTeX</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 ABOUT -->
+    <section class="section about" id="about">
+      <div class="wrap about__grid">
+        <div class="sec-head"><span class="sec-num">01</span><span class="mono">About</span></div>
+        <p class="about__text" data-words>I’m a Computer Science student from <em>Bangladesh,</em> studying at NIT Hamirpur on an ICCR scholarship. I build machine learning models for problems that matter — reading <em>legal contracts</em> and predicting <em>patient health</em> — and I care about making them accurate enough to trust.</p>
+        <dl class="about__facts">
+          <div data-reveal><dt class="mono">Studying</dt><dd>B.Tech, Computer Science &amp; Engineering — NIT Hamirpur (2022 — now)</dd></div>
+          <div data-reveal style="--d:.08s"><dt class="mono">Research focus</dt><dd>Machine learning, NLP, transformers, medical data analysis</dd></div>
+          <div data-reveal style="--d:.16s"><dt class="mono">Currently</dt><dd>Two research papers in progress at NIT Hamirpur</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 02 RESEARCH -->
+    <section class="work" id="work">
+      <div class="work__pin">
+        <div class="wrap work__head">
+          <div>
+            <div class="sec-head"><span class="sec-num">02</span><span class="mono">Research &amp; projects</span></div>
+            <h2 class="display display--md">Work in<br><em>progress</em></h2>
+          </div>
+          <div class="work__aside">
+            <p class="mono"><span class="accent">02</span> papers · NIT Hamirpur</p>
+            <div class="work__bar" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
+
+        <!-- EDIT: add a card per project. --h sets the card's color (0–360). Add href when a paper or repo is public. -->
+        <div class="work__track">
+          <article class="card card--wide">
+            <div class="card__top mono"><span>Research paper · NLP</span><span class="badge">Ongoing</span></div>
+            <div class="card__art" style="--h:38">
+              <div class="doc" aria-hidden="true">
+                <div class="doc__page"><b></b><b></b><b class="hl"></b><b></b><b class="hl"></b><b></b></div>
+                <div class="doc__page"><b></b><b class="hl"></b><b></b><b></b><b class="hl"></b><b></b></div>
+              </div>
+              <span class="card__num">01</span>
+            </div>
+            <h3 class="card__title">Legal Clause Analyzer &amp; Document Comparator</h3>
+            <p class="card__desc">An intelligent system that extracts clauses from legal documents and compares them by meaning. I build the ML/NLP models, prepare datasets, experiment with transformer architectures and tune for accuracy.</p>
+            <p class="card__meta mono">Supervisor — Dr. Naveen Chauhan</p>
+            <div class="tags"><span class="tag">NLP</span><span class="tag">Transformers</span><span class="tag">Semantic similarity</span><span class="tag">PyTorch</span></div>
+          </article>
+
+          <article class="card card--wide">
+            <div class="card__top mono"><span>Research paper · Healthcare ML</span><span class="badge">Ongoing</span></div>
+            <div class="card__art" style="--h:165">
+              <svg class="pulse" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="0,70 60,70 80,70 95,30 110,100 125,15 140,85 155,70 230,70 245,50 260,90 275,70 400,70" />
+              </svg>
+              <span class="card__num">02</span>
+            </div>
+            <h3 class="card__title">Disease Prediction with Machine Learning</h3>
+            <p class="card__desc">A model trained on medical data for early, accurate prediction of patient health outcomes. I preprocess the datasets, engineer features, then train, evaluate and optimize the predictive models.</p>
+            <p class="card__meta mono">Supervisor — Dr. Dharmendra Prasad Mahato</p>
+            <div class="tags"><span class="tag">Medical data</span><span class="tag">Feature engineering</span><span class="tag">Classification</span><span class="tag">Python</span></div>
+          </article>
+
+          <a class="card card--cta" href="#contact">
+            <span class="mono">Research · internships · roles</span>
+            <span class="card--cta__title">Let’s<br><em>collaborate</em></span>
+            <span class="btn btn--accent">Get in touch <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 SKILLS (bento) -->
+    <section class="section services" id="skills">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">03</span><span class="mono">Skills</span></div>
+        <h2 class="display display--md">What I<br><em>work with</em></h2>
+
+        <div class="bento">
+          <article class="tile tile--a" data-reveal>
+            <div>
+              <span class="mono">Machine learning</span>
+              <h3 class="tile__title">Train. Evaluate. Improve.</h3>
+              <p>From classic models to deep learning in PyTorch and TensorFlow — preprocessing, feature engineering, training and tuning for accuracy.</p>
+            </div>
+            <div class="chart" aria-hidden="true">
+              <div class="bars">
+                <span style="--v:30%"></span><span style="--v:44%"></span><span style="--v:55%"></span><span style="--v:66%"></span><span style="--v:76%"></span><span style="--v:84%"></span><span style="--v:91%"></span>
+              </div>
+              <div class="chart__labels mono"><span>Ep 1</span><span>Ep 2</span><span>Ep 3</span><span>Ep 4</span><span>Ep 5</span><span>Ep 6</span><span>Ep 7</span></div>
+            </div>
+          </article>
+
+          <article class="tile tile--b tile--accent" data-reveal style="--d:.08s">
+            <span class="mono">Languages</span>
+            <div>
+              <span class="tile__big tile__big--list">Python<br>C++<br>SQL</span>
+            </div>
+          </article>
+
+          <article class="tile tile--c" data-reveal>
+            <div>
+              <span class="mono">NLP &amp; LLMs</span>
+              <h3 class="tile__title">Teaching models to read</h3>
+              <p>Transformers, semantic comparison and local LLMs with Ollama.</p>
+            </div>
+            <pre class="code mono" aria-hidden="true">clauses = <span class="accent">extract</span>(contract)
+score   = <span class="accent">compare</span>(a, b)
+<span class="muted"># → 0.92 similar</span></pre>
+          </article>
+
+          <article class="tile tile--d" data-reveal style="--d:.08s">
+            <div>
+              <span class="mono">Data analytics</span>
+              <h3 class="tile__title">Make the data talk</h3>
+              <p>SQL, Tableau and Python for cleaning, analysis and clear dashboards.</p>
+            </div>
+            <div class="spark" aria-hidden="true"><i style="--v:40%"></i><i style="--v:65%"></i><i style="--v:50%"></i><i style="--v:80%"></i><i style="--v:70%"></i><i style="--v:95%"></i></div>
+          </article>
+
+          <article class="tile tile--e" data-reveal style="--d:.16s">
+            <div>
+              <span class="mono">Computer vision</span>
+              <h3 class="tile__title">Seeing in pixels</h3>
+              <p>Digital image processing and OpenCV, plus OCI AI vision tools.</p>
+            </div>
+            <div class="grid-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+        </div>
+
+        <div class="coursework" data-reveal>
+          <span class="mono">Relevant coursework</span>
+          <div class="tags">
+            <span class="tag">Data Structures &amp; Algorithms</span><span class="tag">Design &amp; Analysis of Algorithms</span><span class="tag">DBMS</span><span class="tag">Discrete Structures</span><span class="tag">Artificial Intelligence</span><span class="tag">Digital Image Processing</span><span class="tag">Data Analytics</span><span class="tag">Computer Networks</span><span class="tag">Wireless Sensor Networks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 PROCESS -->
+    <section class="section process" id="process">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">04</span><span class="mono">Approach</span></div>
+        <h2 class="display display--md">How I<br><em>do research</em></h2>
+
+        <div class="steps">
+          <article class="step" data-reveal>
+            <span class="step__num">01</span>
+            <h3 class="step__title">Question</h3>
+            <p>Define the problem and read what’s already been done, using solid qualitative and quantitative research methods.</p>
+            <span class="tag">Literature review</span>
+          </article>
+          <article class="step" data-reveal style="--d:.08s">
+            <span class="step__num">02</span>
+            <h3 class="step__title">Data</h3>
+            <p>Collect, clean and preprocess datasets, then engineer the features that actually carry signal.</p>
+            <span class="tag">Preprocessing</span>
+          </article>
+          <article class="step" data-reveal style="--d:.16s">
+            <span class="step__num">03</span>
+            <h3 class="step__title">Model</h3>
+            <p>Experiment with architectures — from classic ML to transformers — and train, evaluate, compare.</p>
+            <span class="tag">PyTorch · TensorFlow</span>
+          </article>
+          <article class="step" data-reveal style="--d:.24s">
+            <span class="step__num">04</span>
+            <h3 class="step__title">Refine</h3>
+            <p>Optimize for accuracy and reliability, then document the results clearly in a paper.</p>
+            <span class="tag">LaTeX · Paper</span>
+          </article>
+        </div>
+
+        <p class="statement" data-words>A model is only useful if people can <em>trust</em> it — in a courtroom or in a clinic.</p>
+      </div>
+    </section>
+
+    <!-- 05 JOURNEY -->
+    <section class="section experience" id="journey">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">05</span><span class="mono">Journey</span></div>
+        <h2 class="display display--md">Education &amp;<br><em>experience</em></h2>
+
+        <div class="jobs-group">
+          <h3 class="jobs-group__title mono">Education</h3>
+          <div class="jobs">
+            <div class="job" data-reveal><span class="job__date">2022 — Now</span><h3>B.Tech, Computer Science &amp; Engineering</h3><p class="job__co">National Institute of Technology, Hamirpur</p><p>Himachal Pradesh, India.</p></div>
+            <div class="job" data-reveal style="--d:.08s"><span class="job__date">2020</span><h3>Higher Secondary Certificate</h3><p class="job__co">Govt. Azizul Haque College, Bogura</p><p>Bogura, Bangladesh.</p></div>
+            <div class="job" data-reveal style="--d:.16s"><span class="job__date">2018</span><h3>Secondary School Certificate</h3><p class="job__co">Police Lines School and College, Bogura</p><p>Bogura, Bangladesh.</p></div>
+          </div>
+        </div>
+
+        <div class="jobs-group">
+          <h3 class="jobs-group__title mono">Achievements &amp; training</h3>
+          <div class="jobs">
+            <div class="job" data-reveal><span class="job__date">2022 — Now</span><h3>ICCR Scholarship</h3><p class="job__co">Indian Council for Cultural Relations</p><p>Awarded the ICCR Scholarship to study Computer Science in India.</p></div>
+            <div class="job" data-reveal style="--d:.08s"><span class="job__date">Jun 2023</span><h3>Aspire Leadership Program</h3><p class="job__co">Aspire Institute · Harvard Business School</p><p>Selected for the Aspire Institute Leadership Program.</p></div>
+            <div class="job" data-reveal style="--d:.16s"><span class="job__date">Oct 2025</span><h3>OCI AI Foundations</h3><p class="job__co">Oracle</p><p>AI, ML and generative AI on Oracle Cloud — data science, language models and computer vision services.</p></div>
+            <div class="job" data-reveal><span class="job__date">Apr 2025</span><h3>Understanding Research Methods</h3><p class="job__co">University of London</p><p>Qualitative and quantitative methods, data collection and analysis frameworks.</p></div>
+            <div class="job" data-reveal style="--d:.08s"><span class="job__date">Feb 2025</span><h3>Volunteer, ICAMS 2025</h3><p class="job__co">Int’l Conference on AI, ML &amp; Intelligent Systems</p><p>Helped run the conference at NIT Hamirpur and connected with researchers in the field.</p></div>
+          </div>
+        </div>
+
+        <div class="jobs-group">
+          <h3 class="jobs-group__title mono">Leadership &amp; activities</h3>
+          <div class="jobs">
+            <div class="job" data-reveal><span class="job__date">Sep 2023 — Mar 2024</span><h3>Executive Member</h3><p class="job__co">English Club, NIT Hamirpur</p><p>Worked in the Creative and Designing team.</p></div>
+            <div class="job" data-reveal style="--d:.08s"><span class="job__date">Sep — Dec 2023</span><h3>Head of Social Media</h3><p class="job__co">Swachh Bharat Abhiyan, NIT Hamirpur</p><p>Led the social media management team.</p></div>
+            <div class="job" data-reveal style="--d:.16s"><span class="job__date">Jan — Sep 2023</span><h3>Front-End Web Developer</h3><p class="job__co">PIXONOIDS, NIT Hamirpur</p><p>Built front-end web pages as a general member.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 FAQ -->
+    <section class="section faq" id="faq">
+      <div class="wrap faq__grid">
+        <div>
+          <div class="sec-head"><span class="sec-num">06</span><span class="mono">FAQ</span></div>
+          <h2 class="display display--md">Good<br><em>questions</em></h2>
+          <p class="muted faq__note">Don’t see yours? <a href="#contact" class="link">Just ask.</a></p>
+        </div>
+        <div class="faq__list">
+          <details data-reveal>
+            <summary>What are you looking for?</summary>
+            <p>AI/ML internships, research collaborations, and full-time roles in machine learning or data science after I graduate.</p>
+          </details>
+          <details data-reveal>
+            <summary>What is your research about?</summary>
+            <p>Two papers at NIT Hamirpur: NLP models that extract and compare clauses in legal documents, and machine learning that predicts patient health outcomes from medical data.</p>
+          </details>
+          <details data-reveal>
+            <summary>Which tools do you use?</summary>
+            <p>Python, C++ and SQL; PyTorch and TensorFlow for deep learning; OpenCV for vision; Ollama for local LLMs; Tableau for analytics; GitHub and LaTeX for collaboration and writing.</p>
+          </details>
+          <details data-reveal>
+            <summary>Can I read your papers?</summary>
+            <p>Both are still in progress. I’m happy to talk through the approach and results so far — just reach out.</p>
+          </details>
+          <details data-reveal>
+            <summary>Do you also do web and design work?</summary>
+            <p>Yes. I worked as a front-end web developer with PIXONOIDS and on the creative and design team of the English Club at NIT Hamirpur.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">07</span><span class="mono">Contact</span></div>
+        <h2 class="contact__title"><span class="line"><span>Let’s build</span></span><span class="line"><span>something</span></span><span class="line"><span><em>intelligent</em></span></span></h2>
+
+        <div class="contact__row">
+          <p class="contact__text">Open to AI/ML internships, research collaborations and full-time roles. Have a problem that data could solve? I’d love to hear about it.</p>
+          <div class="contact__links">
+            <a class="contact__email" href="mailto:ragibneaz@gmail.com">ragibneaz@gmail.com</a>
+            <ul class="socials mono">
+              <li><a href="https://www.linkedin.com/in/ragibneaz/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+              <li><a href="https://www.instagram.com/ragib.neaz/" target="_blank" rel="noopener">Instagram ↗</a></li>
+              <li><a href="https://www.facebook.com/ragibneaz/" target="_blank" rel="noopener">Facebook ↗</a></li>
+            </ul>
+          </div>
+          <a class="cta-round" href="mailto:ragibneaz@gmail.com" data-magnetic><span>Email<br>me</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="marquee marquee--footer" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group"><span>Ragib Neaz</span><span class="accent">✦</span><span>Machine Learning</span><span class="accent">✦</span></div>
+        <div class="marquee__group"><span>Ragib Neaz</span><span class="accent">✦</span><span>Machine Learning</span><span class="accent">✦</span></div>
+      </div>
+    </div>
+    <div class="wrap footer__bar mono">
+      <span>© <span data-year>2026</span> MD Ragib Neaz Rafsan</span>
+      <span>Designed &amp; built by me</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
